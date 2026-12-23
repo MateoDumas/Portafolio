@@ -7,7 +7,7 @@ export const projects = [
     description: 'Solución Full Stack para viajes grupales con búsqueda por voz IA, Spotify Vibe Match y Split Pay.',
     tags: ['Next.js', 'NestJS', 'GraphQL', 'Prisma', 'OpenAI', 'Spotify API'],
     type: 'fullstack',
-    repoUrl: 'https://github.com/MateoDumas2/StayFlow',
+    repoUrl: 'https://github.com/MateoDumas/StayFlow',
     demoUrl: 'https://stay-flow-frontend.vercel.app/',
     videoUrl: '/videos/StayFlowShowcase.mp4',
     video_url: '/videos/StayFlowShowcase.mp4',

@@ -90,7 +90,7 @@ I'm a passionate **Full Stack Developer** from Lanús, Argentina 🇦🇷. I spe
 
 | Project | Description | Tech Stack |
 | :--- | :--- | :--- |
-| **[StayFlow](https://github.com/MateoDumas2/StayFlow)** | ✈️ Full Stack group travel solution with AI Voice Search & Spotify integration. | `Next.js` `NestJS` `GraphQL` |
+| **[StayFlow](https://github.com/MateoDumas/StayFlow)** | ✈️ Full Stack group travel solution with AI Voice Search & Spotify integration. | `Next.js` `NestJS` `GraphQL` |
 | **[BoardWave](https://github.com/MateoDumas/BoardWave)** | 🎥 Remote collaboration platform with SFU video & real-time whiteboard. | `React` `WebRTC` `Docker` |
 | **[ProntoClick](https://github.com/MateoDumas/ProntoClick)** | 🍔 Delivery marketplace with real-time chat & geolocation. | `Next.js` `NestJS` `Prisma` |
 | **[BillForge](https://github.com/MateoDumas/BillForge)** | 💳 Headless SaaS billing infrastructure with subscription management. | `Node.js` `TypeScript` `Stripe` |
