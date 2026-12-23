@@ -246,5 +246,126 @@ export const projects = [
       'Estrategias de caché avanzadas',
       'Arquitectura escalable con React + Vite'
     ]
+  },
+  {
+    id: 'atlasdb',
+    title: 'AtlasDB',
+    logoUrl: '/logos/atlasdb.svg',
+    tags: ['C++20', 'CMake', 'SQL', 'B+tree', 'WAL', 'TCP Sockets', 'Catch2'],
+    type: 'cpp',
+    repoUrl: 'https://github.com/MateoDumas/AtlasDB',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/atlasdb.gif'
+  },
+  {
+    id: 'ecommerce-analytics',
+    title: 'E-Commerce Analytics Platform',
+    logoUrl: '/logos/ecommerce-analytics.svg',
+    tags: ['Python', 'Pandas', 'Plotly Dash', 'Seaborn', 'Jupyter'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/E-COMMERCE-ANALYTICS-PLATFORM',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: null
+  },
+  {
+    id: 'customer-churn',
+    title: 'Customer Churn Analytics',
+    logoUrl: '/logos/customer-churn.svg',
+    tags: ['Python', 'Pandas', 'Plotly', 'Seaborn', 'Jupyter'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/CUSTOMER-CHURN-CUSTOMER-ANALYTICS',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: null
+  },
+  {
+    id: 'hr-analytics',
+    title: 'HR Analytics',
+    logoUrl: '/logos/hr-analytics.svg',
+    tags: ['Python', 'Pandas', 'Matplotlib', 'Seaborn', 'Chart.js'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/HR-ANALYTICS',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/hr-analytics.png'
+  },
+  {
+    id: 'marketing-roas',
+    title: 'Marketing Analytics & ROAS',
+    logoUrl: '/logos/marketing-roas.svg',
+    tags: ['Python', 'Pandas', 'Plotly Dash', 'Matplotlib', 'Seaborn'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/MARKETING-ANALYTICS-ROAS',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/marketing-roas.png'
+  },
+  {
+    id: 'mobility-delivery',
+    title: 'Mobility & Delivery Analytics',
+    logoUrl: '/logos/mobility-delivery.svg',
+    tags: ['Python', 'Pandas', 'Plotly', 'Dash', 'SciPy'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/MOBILITY-DELIVERY-ANALYTICS',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/mobility-delivery.png'
+  },
+  {
+    id: 'real-estate',
+    title: 'Real Estate Market Analytics',
+    logoUrl: '/logos/real-estate.svg',
+    tags: ['Python', 'Pandas', 'Streamlit', 'Plotly', 'Seaborn'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/REAL-ESTATE-MARKET-ANALYTICS',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/real-estate.png'
+  },
+  {
+    id: 'supply-chain',
+    title: 'Supply Chain & Inventory Analytics',
+    logoUrl: '/logos/supply-chain.svg',
+    tags: ['Python', 'Pandas', 'Streamlit', 'Plotly', 'Seaborn'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/SUPPLY-CHAIN-INVENTORY-ANALYTICS',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/supply-chain.png'
+  },
+  {
+    id: 'analisis-ventas',
+    title: 'Análisis de Ventas E-commerce',
+    logoUrl: '/logos/analisis-ventas.svg',
+    tags: ['Python', 'Pandas', 'Seaborn', 'Plotly', 'Jupyter'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/analisis-ventas-ecommerce',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/analisis-ventas.png'
+  },
+  {
+    id: 'prediccion-demanda',
+    title: 'Predicción de Demanda',
+    logoUrl: '/logos/prediccion-demanda.svg',
+    tags: ['Python', 'scikit-learn', 'Pandas', 'Seaborn', 'Jupyter'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/prediccion-demanda-ecommerce',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: '/projects/prediccion-demanda.png'
+  },
+  {
+    id: 'synthdata',
+    title: 'TPI SynthData',
+    logoUrl: '/logos/synthdata.svg',
+    tags: ['Python', 'Pandas', 'Jupyter'],
+    type: 'data',
+    repoUrl: 'https://github.com/MateoDumas/TPI-Data-Analytics-SynthData',
+    demoUrl: null,
+    videoUrl: null,
+    imageUrl: null
   }
 ]

@@ -54,7 +54,7 @@ function ProjectDetail() {
     return `${basePath}${cleanUrl}`;
   };
 
-  const displayVideoUrl = project.videoUrl || project.video_url || t(`projects.${project.id}.videoUrl`);
+  const displayVideoUrl = project.videoUrl || project.video_url || t(`projects.${project.id}.videoUrl`, { defaultValue: '' });
   const videoSrc = getFullUrl(displayVideoUrl);
   const isYouTube = displayVideoUrl && (
     displayVideoUrl.includes('youtube.com') || 
@@ -148,7 +148,7 @@ function ProjectDetail() {
                   <div className="project-meta-item">
                     <span className="meta-icon">🏷️</span>
                     <span className="meta-label">
-                      {project.type.charAt(0).toUpperCase() + project.type.slice(1)}
+                      {t(`projects_section.filters.${project.type}`)}
                     </span>
                   </div>
                 </motion.div>
@@ -181,6 +181,15 @@ function ProjectDetail() {
                     </p>
                   </video>
                 )}
+              </motion.div>
+            )}
+
+            {project.imageUrl && (
+              <motion.div variants={itemVariants} className="project-image-container">
+                <img
+                  src={`${import.meta.env.BASE_URL}${project.imageUrl.slice(1)}`}
+                  alt={t(`projects.${project.id}.imageAlt`)}
+                />
               </motion.div>
             )}
 

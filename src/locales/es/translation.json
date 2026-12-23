@@ -37,6 +37,10 @@
           "desc": "Universidad Tecnológica Nacional | 2024"
         },
         {
+          "title": "Inteligencia Artificial y Machine Learning",
+          "desc": "TalentoTech | 2025"
+        },
+        {
           "title": "Programación con Python",
           "desc": "TalentoTech | 2024"
         },
@@ -115,7 +119,9 @@
       "all": "Todos",
       "frontend": "Frontend",
       "backend": "Backend",
-      "fullstack": "Full Stack"
+      "fullstack": "Full Stack",
+      "data": "Data Analytics",
+      "cpp": "C++"
     },
     "view_detail": "Ver detalle completo →"
   },
@@ -290,6 +296,147 @@
         "Actualizaciones en tiempo real con Socket.io",
         "Estrategias de caché avanzadas",
         "Arquitectura escalable con React + Vite"
+      ]
+    },
+    "atlasdb": {
+      "title": "AtlasDB",
+      "role": "Desarrollador C++",
+      "description": "Base de datos relacional escrita desde cero en C++20, sin dependencias externas en el motor.",
+      "fullDescription": "AtlasDB es una base de datos relacional construida desde cero en C++20 usando solo la biblioteca estándar. Incluye almacenamiento paginado, índices B+tree persistentes, un dialecto SQL propio, transacciones y recuperación ante caídas. Se puede usar embebida, desde una consola interactiva o a través de un servidor TCP con protocolo binario propio, con clientes en C++ y Python.",
+      "features": [
+        "Índices B+tree persistentes y buffer pool LRU con páginas de 4 KiB",
+        "Write-ahead log con group commit y recuperación ante caídas",
+        "SQL con JOIN, GROUP BY, claves foráneas, transacciones y EXPLAIN",
+        "Servidor multihilo con protocolo binario y sentencias preparadas",
+        "73 casos de prueba, fuzzing y CI en Linux, macOS y Windows con sanitizers"
+      ],
+      "imageAlt": "Consola interactiva de AtlasDB ejecutando consultas SQL"
+    },
+    "ecommerce-analytics": {
+      "title": "E-Commerce Analytics Platform",
+      "role": "Data Analyst",
+      "description": "Análisis de un e-commerce de punta a punta: limpieza, modelo estrella, segmentación RFM y dashboard.",
+      "fullDescription": "Flujo analítico completo para un e-commerce simulado de tres años, con 25.000 pedidos y 70.000 líneas de venta. Los datos son sintéticos e incluyen errores intencionales que se detectan, documentan y corrigen antes de construir una tabla de hechos y un dashboard interactivo. En la segmentación RFM, los clientes leales son el 40% de la base y aportan el 61% de los ingresos.",
+      "features": [
+        "Limpieza de duplicados, nulos, fechas mixtas y valores atípicos",
+        "Tabla de hechos de ventas y agregados por mes, región, canal y categoría",
+        "Segmentación de clientes RFM",
+        "Dashboard en Plotly Dash con filtros y 7 KPIs"
+      ]
+    },
+    "customer-churn": {
+      "title": "Customer Churn Analytics",
+      "role": "Data Analyst",
+      "description": "Análisis de abandono y segmentación de 2.501 clientes de una empresa de servicios digitales.",
+      "fullDescription": "Caso de estudio sobre abandono de clientes que integra cuatro fuentes: clientes, suscripciones, transacciones y tickets de soporte. Con datos sintéticos de 2.501 clientes, la tasa de abandono es del 24,8%. El proyecto recorre auditoría de calidad, limpieza, análisis exploratorio, correlaciones, segmentación y recomendaciones de negocio.",
+      "features": [
+        "Integración de 4 fuentes en un dataset maestro",
+        "Siete notebooks, desde la calidad de datos hasta las recomendaciones",
+        "Segmentación en VIP, leales, regulares, en riesgo y perdidos",
+        "Dashboard interactivo en Plotly"
+      ]
+    },
+    "hr-analytics": {
+      "title": "HR Analytics",
+      "role": "Data Analyst",
+      "description": "Análisis de rotación de personal sobre 1.470 empleados, con dashboard interactivo.",
+      "fullDescription": "Análisis de rotación de personal para Recursos Humanos con datos sintéticos de 1.470 empleados. La rotación general es del 27,7% y llega al 34,1% entre quienes tienen de uno a dos años de antigüedad. Incluye auditoría de calidad de datos, análisis exploratorio, informe ejecutivo y un dashboard web con filtros.",
+      "features": [
+        "Auditoría y limpieza de 6 datasets",
+        "Rotación por departamento, salario, antigüedad, satisfacción y horas extra",
+        "Dashboard web con filtros, hecho con Chart.js",
+        "Informe ejecutivo con hallazgos y recomendaciones"
+      ],
+      "imageAlt": "Gráfico de barras de la tasa de rotación por antigüedad"
+    },
+    "marketing-roas": {
+      "title": "Marketing Analytics & ROAS",
+      "role": "Data Analyst",
+      "description": "Rendimiento de 4 canales y 32 campañas durante 12 meses para decidir dónde invertir.",
+      "fullDescription": "Evaluación de Google Ads, Meta Ads, TikTok Ads y Email Marketing a lo largo de 12 meses, con datos sintéticos. Email logra un ROAS de 21,2 con el 6% de la inversión, mientras que TikTok concentra el 23% del gasto con un ROAS de 0,5. El análisis termina en una clasificación de campañas: escalar, optimizar, monitorear o detener.",
+      "features": [
+        "Integración de 6 fuentes a nivel de campaña y día",
+        "KPIs por canal: CTR, CPC, CVR, CPA, CAC y ROAS",
+        "Clasificación de campañas para asignar presupuesto",
+        "Dashboard en Plotly Dash con filtros por fecha, canal, región y dispositivo"
+      ],
+      "imageAlt": "Gráfico de barras del ROAS por canal"
+    },
+    "mobility-delivery": {
+      "title": "Mobility & Delivery Analytics",
+      "role": "Data Analyst",
+      "description": "Análisis operativo de 41.807 pedidos de delivery en 15 zonas de Buenos Aires.",
+      "fullDescription": "Análisis de un año de operaciones de delivery en CABA con datos sintéticos: demanda por zona y hora, tiempos de entrega, cancelaciones y rendimiento de repartidores. La entrega promedio tarda 27,8 minutos y se cancela el 8% de los pedidos. A mayor demora, peor calificación (correlación de -0,59).",
+      "features": [
+        "Mapa de calor de demanda por zona y hora",
+        "Reglas de calidad para fechas, distancias y estados inconsistentes",
+        "Relación entre demora y calificación",
+        "Dashboard operativo en Dash"
+      ],
+      "imageAlt": "Mapa de calor de pedidos por zona y hora"
+    },
+    "real-estate": {
+      "title": "Real Estate Market Analytics",
+      "role": "Data Analyst",
+      "description": "Precios, demanda y valor por m² de 2.350 propiedades simuladas en Buenos Aires.",
+      "fullDescription": "Estudio del mercado inmobiliario de CABA con 2.350 propiedades sintéticas; no representa precios reales. Compara barrios y tipos de propiedad por precio y valor del m², y analiza qué características se asocian con el precio: la superficie es la más fuerte (correlación de 0,80).",
+      "features": [
+        "Normalización de precios, superficies, fechas y nombres de barrios",
+        "Comparación del precio por m² entre barrios",
+        "Análisis de correlaciones con sus limitaciones",
+        "Dashboard en Streamlit con filtros por barrio, tipo, precio y superficie"
+      ],
+      "imageAlt": "Diagrama de cajas del precio por metro cuadrado en cada barrio"
+    },
+    "supply-chain": {
+      "title": "Supply Chain & Inventory Analytics",
+      "role": "Data Analyst",
+      "description": "Diagnóstico de inventario con 40 productos, 5 depósitos y 8 proveedores.",
+      "fullDescription": "Análisis de 12 meses de inventario, ventas, compras y envíos con datos sintéticos. Mide rotación, quiebres de stock y tiempos de entrega de proveedores sobre un inventario valuado en unos 7 millones de dólares, y resume el estado de cada producto en un índice de salud.",
+      "features": [
+        "Limpieza e integración de 7 datasets",
+        "Índice de salud que combina rotación, quiebres, cobertura y tiempo de entrega",
+        "Comparación de proveedores y depósitos",
+        "Dashboard en Streamlit y recomendaciones con su evidencia"
+      ],
+      "imageAlt": "Gráfico de barras del tiempo de entrega promedio por proveedor"
+    },
+    "analisis-ventas": {
+      "title": "Análisis de Ventas E-commerce",
+      "role": "Data Analyst",
+      "description": "Seis meses de ventas de una tienda de tecnología, cruzadas con su inversión en marketing.",
+      "fullDescription": "Proyecto final del curso Data Analytics con Python de Talento Tech. Con datos sintéticos de seis meses, muestra que 2 de los 10 productos, Laptop y Smartphone, concentran el 67% de la facturación, y que el precio casi no se relaciona con la cantidad vendida.",
+      "features": [
+        "Limpieza de 520 registros, con 20 duplicados eliminados",
+        "Integración de ventas y marketing por mes",
+        "Estadística descriptiva, agrupaciones y correlaciones",
+        "Panel interactivo en Plotly"
+      ],
+      "imageAlt": "Gráfico de ventas por categoría"
+    },
+    "prediccion-demanda": {
+      "title": "Predicción de Demanda",
+      "role": "Machine Learning",
+      "description": "Comparación de tres modelos de regresión contra una referencia simple.",
+      "fullDescription": "Proyecto final del curso Machine Learning de Talento Tech. Intenta predecir las unidades vendidas por compra a partir del precio, el producto, la categoría y el mes. Con estos datos sintéticos, ninguno de los tres modelos superó a predecir siempre el promedio: una conclusión que solo aparece al comparar contra una referencia.",
+      "features": [
+        "Regresión lineal, Random Forest y Gradient Boosting",
+        "Validación cruzada de 5 particiones",
+        "Comparación con una referencia simple usando MAE y R²",
+        "Limitaciones y próximos pasos documentados"
+      ],
+      "imageAlt": "Gráfico que compara el error de los modelos"
+    },
+    "synthdata": {
+      "title": "TPI SynthData",
+      "role": "Data Analyst",
+      "description": "Limpieza e integración de datos de ventas, clientes y marketing con Pandas.",
+      "fullDescription": "Trabajo práctico integrador del curso Data Analytics con Python de Talento Tech. Es un ejercicio académico que parte de 3.035 registros de ventas, 567 de clientes y 90 de marketing, y recorre la preparación, limpieza, transformación e integración de los datos.",
+      "features": [
+        "Tratamiento de duplicados y valores nulos",
+        "Normalización de precios",
+        "Filtrado de productos de alto rendimiento",
+        "Unión de ventas y marketing para analizar canales"
       ]
     }
   },
