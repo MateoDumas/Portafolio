@@ -627,6 +627,32 @@
   border-color: rgba(251, 146, 60, 0.2);
 }
 
+.logo-data {
+  background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(15, 118, 110, 0.1));
+  color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.2);
+}
+
+.logo-cpp {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(29, 78, 216, 0.1));
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.2);
+}
+
+.project-image-container {
+  margin-bottom: 4rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.project-image-container img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .project-header-content {
   flex: 1;
   display: flex;

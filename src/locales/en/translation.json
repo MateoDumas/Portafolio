@@ -37,6 +37,10 @@
           "desc": "National Technological University | 2024"
         },
         {
+          "title": "Artificial Intelligence and Machine Learning",
+          "desc": "TalentoTech | 2025"
+        },
+        {
           "title": "Python Programming",
           "desc": "TalentoTech | 2024"
         },
@@ -115,7 +119,9 @@
       "all": "All",
       "frontend": "Frontend",
       "backend": "Backend",
-      "fullstack": "Full Stack"
+      "fullstack": "Full Stack",
+      "data": "Data Analytics",
+      "cpp": "C++"
     },
     "view_detail": "View full detail →"
   },
@@ -290,6 +296,147 @@
         "Real-time updates with Socket.io",
         "Advanced caching strategies",
         "Scalable architecture with React + Vite"
+      ]
+    },
+    "atlasdb": {
+      "title": "AtlasDB",
+      "role": "C++ Developer",
+      "description": "Relational database written from scratch in C++20, with no external dependencies in the engine.",
+      "fullDescription": "AtlasDB is a relational database built from scratch in C++20 using only the standard library. It includes paged storage, persistent B+tree indexes, its own SQL dialect, transactions and crash recovery. It can be embedded, used from an interactive shell, or reached through a TCP server with its own binary protocol and C++ and Python clients.",
+      "features": [
+        "Persistent B+tree indexes and an LRU buffer pool with 4 KiB pages",
+        "Write-ahead log with group commit and crash recovery",
+        "SQL with JOIN, GROUP BY, foreign keys, transactions and EXPLAIN",
+        "Multithreaded server with a binary protocol and prepared statements",
+        "73 test cases, fuzzing, and CI on Linux, macOS and Windows with sanitizers"
+      ],
+      "imageAlt": "AtlasDB interactive shell running SQL queries"
+    },
+    "ecommerce-analytics": {
+      "title": "E-Commerce Analytics Platform",
+      "role": "Data Analyst",
+      "description": "End-to-end e-commerce analysis: cleaning, star schema, RFM segmentation and dashboard.",
+      "fullDescription": "Complete analytics workflow for a simulated e-commerce company over three years, with 25,000 orders and 70,000 line items. The data is synthetic and includes intentional errors that are detected, documented and fixed before building a fact table and an interactive dashboard. In the RFM segmentation, loyal customers are 40% of the base and bring in 61% of revenue.",
+      "features": [
+        "Cleaning of duplicates, nulls, mixed dates and outliers",
+        "Sales fact table and aggregates by month, region, channel and category",
+        "RFM customer segmentation",
+        "Plotly Dash dashboard with filters and 7 KPIs"
+      ]
+    },
+    "customer-churn": {
+      "title": "Customer Churn Analytics",
+      "role": "Data Analyst",
+      "description": "Churn analysis and segmentation of 2,501 customers of a digital services company.",
+      "fullDescription": "Customer churn case study that integrates four sources: customers, subscriptions, transactions and support tickets. Using synthetic data for 2,501 customers, the churn rate is 24.8%. The project covers data quality auditing, cleaning, exploratory analysis, correlations, segmentation and business recommendations.",
+      "features": [
+        "Integration of 4 sources into a master dataset",
+        "Seven notebooks, from data quality to recommendations",
+        "Segmentation into VIP, loyal, regular, at-risk and churned",
+        "Interactive Plotly dashboard"
+      ]
+    },
+    "hr-analytics": {
+      "title": "HR Analytics",
+      "role": "Data Analyst",
+      "description": "Employee attrition analysis covering 1,470 employees, with an interactive dashboard.",
+      "fullDescription": "Employee attrition analysis for Human Resources using synthetic data for 1,470 employees. Overall attrition is 27.7% and reaches 34.1% among those with one to two years of tenure. It includes a data quality audit, exploratory analysis, an executive report and a web dashboard with filters.",
+      "features": [
+        "Audit and cleaning of 6 datasets",
+        "Attrition by department, salary, tenure, satisfaction and overtime",
+        "Web dashboard with filters, built with Chart.js",
+        "Executive report with findings and recommendations"
+      ],
+      "imageAlt": "Bar chart of attrition rate by tenure"
+    },
+    "marketing-roas": {
+      "title": "Marketing Analytics & ROAS",
+      "role": "Data Analyst",
+      "description": "Performance of 4 channels and 32 campaigns over 12 months to decide where to invest.",
+      "fullDescription": "Evaluation of Google Ads, Meta Ads, TikTok Ads and Email Marketing over 12 months, using synthetic data. Email reaches a ROAS of 21.2 with 6% of the spend, while TikTok takes 23% of the spend with a ROAS of 0.5. The analysis ends in a campaign ranking: scale, optimize, monitor or stop.",
+      "features": [
+        "Integration of 6 sources at campaign and day level",
+        "KPIs by channel: CTR, CPC, CVR, CPA, CAC and ROAS",
+        "Campaign ranking to allocate budget",
+        "Plotly Dash dashboard with date, channel, region and device filters"
+      ],
+      "imageAlt": "Bar chart of ROAS by channel"
+    },
+    "mobility-delivery": {
+      "title": "Mobility & Delivery Analytics",
+      "role": "Data Analyst",
+      "description": "Operational analysis of 41,807 delivery orders across 15 zones of Buenos Aires.",
+      "fullDescription": "Analysis of one year of delivery operations in Buenos Aires using synthetic data: demand by zone and hour, delivery times, cancellations and courier performance. The average delivery takes 27.8 minutes and 8% of orders are cancelled. Longer delays go with lower ratings (correlation of -0.59).",
+      "features": [
+        "Demand heatmap by zone and hour",
+        "Quality rules for inconsistent dates, distances and statuses",
+        "Relationship between delay and rating",
+        "Operations dashboard in Dash"
+      ],
+      "imageAlt": "Heatmap of orders by zone and hour"
+    },
+    "real-estate": {
+      "title": "Real Estate Market Analytics",
+      "role": "Data Analyst",
+      "description": "Prices, demand and value per m² of 2,350 simulated properties in Buenos Aires.",
+      "fullDescription": "Study of the Buenos Aires real estate market with 2,350 synthetic properties; it does not represent real prices. It compares neighborhoods and property types by price and value per m², and analyzes which features are associated with price: surface area is the strongest (correlation of 0.80).",
+      "features": [
+        "Normalization of prices, areas, dates and neighborhood names",
+        "Comparison of price per m² across neighborhoods",
+        "Correlation analysis with its limitations",
+        "Streamlit dashboard with neighborhood, type, price and area filters"
+      ],
+      "imageAlt": "Box plot of price per square meter in each neighborhood"
+    },
+    "supply-chain": {
+      "title": "Supply Chain & Inventory Analytics",
+      "role": "Data Analyst",
+      "description": "Inventory diagnosis covering 40 products, 5 warehouses and 8 suppliers.",
+      "fullDescription": "Analysis of 12 months of inventory, sales, purchases and shipments using synthetic data. It measures turnover, stockouts and supplier lead times on an inventory worth about 7 million dollars, and summarizes the state of each product in a health score.",
+      "features": [
+        "Cleaning and integration of 7 datasets",
+        "Health score combining turnover, stockouts, coverage and lead time",
+        "Comparison of suppliers and warehouses",
+        "Streamlit dashboard and recommendations backed by evidence"
+      ],
+      "imageAlt": "Bar chart of average lead time by supplier"
+    },
+    "analisis-ventas": {
+      "title": "E-commerce Sales Analysis",
+      "role": "Data Analyst",
+      "description": "Six months of sales from a technology store, combined with its marketing spend.",
+      "fullDescription": "Final project of the Data Analytics with Python course at Talento Tech. Using six months of synthetic data, it shows that 2 of the 10 products, Laptop and Smartphone, account for 67% of revenue, and that price is barely related to quantity sold.",
+      "features": [
+        "Cleaning of 520 records, with 20 duplicates removed",
+        "Integration of sales and marketing by month",
+        "Descriptive statistics, grouping and correlations",
+        "Interactive Plotly panel"
+      ],
+      "imageAlt": "Chart of sales by category"
+    },
+    "prediccion-demanda": {
+      "title": "Demand Prediction",
+      "role": "Machine Learning",
+      "description": "Comparison of three regression models against a simple baseline.",
+      "fullDescription": "Final project of the Machine Learning course at Talento Tech. It tries to predict units sold per purchase from price, product, category and month. With this synthetic data, none of the three models beat always predicting the average: a conclusion that only shows up when comparing against a baseline.",
+      "features": [
+        "Linear regression, Random Forest and Gradient Boosting",
+        "5-fold cross-validation",
+        "Comparison with a simple baseline using MAE and R²",
+        "Documented limitations and next steps"
+      ],
+      "imageAlt": "Chart comparing model errors"
+    },
+    "synthdata": {
+      "title": "TPI SynthData",
+      "role": "Data Analyst",
+      "description": "Cleaning and integration of sales, customer and marketing data with Pandas.",
+      "fullDescription": "Capstone assignment of the Data Analytics with Python course at Talento Tech. It is an academic exercise that starts from 3,035 sales, 567 customer and 90 marketing records, and covers data preparation, cleaning, transformation and integration.",
+      "features": [
+        "Handling of duplicates and missing values",
+        "Price normalization",
+        "Filtering of high-performing products",
+        "Joining sales and marketing to analyze channels"
       ]
     }
   },

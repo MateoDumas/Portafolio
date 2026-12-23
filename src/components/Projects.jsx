@@ -14,6 +14,8 @@ function Projects() {
     { id: 'frontend', label: t('projects_section.filters.frontend') },
     { id: 'backend', label: t('projects_section.filters.backend') },
     { id: 'fullstack', label: t('projects_section.filters.fullstack') },
+    { id: 'data', label: t('projects_section.filters.data') },
+    { id: 'cpp', label: t('projects_section.filters.cpp') },
   ]
 
   const visibleProjects =
@@ -93,7 +95,7 @@ function Projects() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '0.5rem' }}>
                       <h3 className="card-title">{t(`projects.${project.id}.title`)}</h3>
                       <span className="badge">
-                        {project.type}
+                        {t(`projects_section.filters.${project.type}`)}
                       </span>
                     </div>
                     <p className="project-role">{t(`projects.${project.id}.role`)}</p>
