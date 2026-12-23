@@ -316,7 +316,7 @@
       "title": "E-Commerce Analytics Platform",
       "role": "Data Analyst",
       "description": "Análisis de un e-commerce de punta a punta: limpieza, modelo estrella, segmentación RFM y dashboard.",
-      "fullDescription": "Flujo analítico completo para un e-commerce simulado de tres años, con 25.000 pedidos y 70.000 líneas de venta. Los datos son sintéticos e incluyen errores intencionales que se detectan, documentan y corrigen antes de construir una tabla de hechos y un dashboard interactivo. En la segmentación RFM, los clientes leales son el 40% de la base y aportan el 61% de los ingresos.",
+      "fullDescription": "Flujo analítico completo para un e-commerce simulado de tres años, con 25.000 pedidos y 70.000 líneas de venta. Los datos son sintéticos e incluyen errores intencionales que se detectan, documentan y corrigen antes de construir una tabla de hechos y un dashboard interactivo. En la segmentación RFM, los segmentos Champions y Loyal Customers suman el 40% de los clientes y el 61% de los ingresos.",
       "features": [
         "Limpieza de duplicados, nulos, fechas mixtas y valores atípicos",
         "Tabla de hechos de ventas y agregados por mes, región, canal y categoría",

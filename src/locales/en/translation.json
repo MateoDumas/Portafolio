@@ -316,7 +316,7 @@
       "title": "E-Commerce Analytics Platform",
       "role": "Data Analyst",
       "description": "End-to-end e-commerce analysis: cleaning, star schema, RFM segmentation and dashboard.",
-      "fullDescription": "Complete analytics workflow for a simulated e-commerce company over three years, with 25,000 orders and 70,000 line items. The data is synthetic and includes intentional errors that are detected, documented and fixed before building a fact table and an interactive dashboard. In the RFM segmentation, loyal customers are 40% of the base and bring in 61% of revenue.",
+      "fullDescription": "Complete analytics workflow for a simulated e-commerce company over three years, with 25,000 orders and 70,000 line items. The data is synthetic and includes intentional errors that are detected, documented and fixed before building a fact table and an interactive dashboard. In the RFM segmentation, the Champions and Loyal Customers segments add up to 40% of customers and 61% of revenue.",
       "features": [
         "Cleaning of duplicates, nulls, mixed dates and outliers",
         "Sales fact table and aggregates by month, region, channel and category",
