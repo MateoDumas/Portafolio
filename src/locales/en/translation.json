@@ -39,19 +39,23 @@
       "items": [
         {
           "title": "Information Systems Engineering",
-          "desc": "UTN | In progress (1st Level)"
+          "desc": "UTN | Currently in 2nd year"
         },
         {
-          "title": "Full Stack Web Developer",
-          "desc": "National Technological University | 2024"
+          "title": "Diploma in Full Stack Web Programming",
+          "desc": "UTN FRBA | 2024"
         },
         {
-          "title": "Artificial Intelligence and Machine Learning",
-          "desc": "TalentoTech | 2025"
+          "title": "Machine Learning",
+          "desc": "Talento Tech | 2026"
         },
         {
-          "title": "Python Programming",
-          "desc": "TalentoTech | 2024"
+          "title": "Data Analytics with Python",
+          "desc": "Talento Tech | 2026"
+        },
+        {
+          "title": "Introduction to Programming with Python",
+          "desc": "Talento Tech | 2024"
         },
         {
           "title": "Advanced English Training",

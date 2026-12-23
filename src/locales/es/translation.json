@@ -39,19 +39,23 @@
       "items": [
         {
           "title": "Ingeniería en Sistemas de Información",
-          "desc": "UTN | En curso (1er Nivel)"
+          "desc": "UTN | 2.º año en curso"
         },
         {
-          "title": "Desarrollador Web Full Stack",
-          "desc": "Universidad Tecnológica Nacional | 2024"
+          "title": "Diplomatura en Programación Web Full Stack",
+          "desc": "UTN FRBA | 2024"
         },
         {
-          "title": "Inteligencia Artificial y Machine Learning",
-          "desc": "TalentoTech | 2025"
+          "title": "Machine Learning",
+          "desc": "Talento Tech | 2026"
         },
         {
-          "title": "Programación con Python",
-          "desc": "TalentoTech | 2024"
+          "title": "Data Analytics con Python",
+          "desc": "Talento Tech | 2026"
+        },
+        {
+          "title": "Iniciación a la Programación con Python",
+          "desc": "Talento Tech | 2024"
         },
         {
           "title": "Formación Avanzada en Inglés",
