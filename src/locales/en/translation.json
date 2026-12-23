@@ -72,7 +72,12 @@
       "backend": "Backend & APIs",
       "tools": "Tools & DevOps",
       "soft": "Soft Skills",
-      "languages": "Languages"
+      "languages": "Languages",
+      "code": "Programming Languages",
+      "databases": "Databases",
+      "data": "Data & Machine Learning",
+      "ai": "AI & Automation",
+      "testing": "Testing"
     },
     "items": {
       "teamwork": "Teamwork",
@@ -82,7 +87,8 @@
       "time_management": "Time Management",
       "self_management": "Self-management",
       "spanish_native": "Spanish (Native)",
-      "english_b2": "English (B2)"
+      "english_b2": "English (B2)",
+      "ai_agents": "AI agents"
     }
   },
   "process": {

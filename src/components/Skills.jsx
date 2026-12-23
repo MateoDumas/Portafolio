@@ -15,9 +15,14 @@ function Skills() {
   const { t } = useTranslation()
   const item = (key) => t(`skills.items.${key}`)
   const groups = [
-    ['frontend', ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind', 'Three.js', 'Zustand', 'HTML5/CSS3']],
-    ['backend', ['Node.js', 'NestJS', 'GraphQL', 'Prisma', 'PostgreSQL', 'MongoDB', 'WebRTC', 'Socket.io']],
-    ['tools', ['Git/GitHub', 'Docker', 'AWS', 'Vercel', 'Postman', 'Linux']],
+    ['code', ['JavaScript', 'TypeScript', 'Python', 'SQL', 'C++', 'HTML5', 'CSS3']],
+    ['frontend', ['React', 'Next.js', 'Vite', 'Tailwind CSS', 'shadcn/ui', 'Framer Motion', 'Three.js', 'D3.js', 'Zustand', 'Redux', 'TanStack Query']],
+    ['backend', ['Node.js', 'NestJS', 'Express.js', 'FastAPI', 'REST APIs', 'GraphQL', 'WebSockets', 'Socket.io', 'WebRTC', 'JWT', 'OAuth']],
+    ['databases', ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'InfluxDB', 'Prisma']],
+    ['data', ['Pandas', 'NumPy', 'SciPy', 'scikit-learn', 'Jupyter', 'Plotly', 'Dash', 'Streamlit', 'Matplotlib', 'Seaborn', 'Grafana', 'Excel']],
+    ['ai', ['LLMs', 'OpenAI API', 'Claude API', item('ai_agents'), 'Prompt engineering', 'n8n', 'Web scraping']],
+    ['testing', ['Vitest', 'Playwright', 'Testing Library', 'pytest', 'Postman']],
+    ['tools', ['Git/GitHub', 'GitHub Actions', 'CI/CD', 'Docker', 'AWS', 'Vercel', 'Linux', 'Figma', 'Scrum']],
     ['soft', ['communication', 'teamwork', 'problem_solving', 'time_management', 'self_management'].map(item)],
     ['languages', ['spanish_native', 'english_b2'].map(item)],
   ]
