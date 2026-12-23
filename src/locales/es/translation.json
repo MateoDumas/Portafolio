@@ -72,7 +72,12 @@
       "backend": "Backend & APIs",
       "tools": "Herramientas & DevOps",
       "soft": "Habilidades Blandas",
-      "languages": "Idiomas"
+      "languages": "Idiomas",
+      "code": "Lenguajes de programación",
+      "databases": "Bases de datos",
+      "data": "Datos & Machine Learning",
+      "ai": "IA & Automatización",
+      "testing": "Testing"
     },
     "items": {
       "teamwork": "Trabajo en Equipo",
@@ -82,7 +87,8 @@
       "time_management": "Gestión del Tiempo",
       "self_management": "Autogestión",
       "spanish_native": "Español (Nativo)",
-      "english_b2": "Inglés (B2)"
+      "english_b2": "Inglés (B2)",
+      "ai_agents": "Agentes de IA"
     }
   },
   "process": {
