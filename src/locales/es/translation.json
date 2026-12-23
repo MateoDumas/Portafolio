@@ -7,7 +7,12 @@
     "projects": "Proyectos",
     "contact": "Contacto",
     "toggle_open": "Abrir menú de navegación",
-    "toggle_close": "Cerrar menú de navegación"
+    "toggle_close": "Cerrar menú de navegación",
+    "main": "Navegación principal",
+    "skip": "Saltar al contenido principal",
+    "language": "Cambiar idioma a inglés",
+    "to_dark": "Cambiar a modo oscuro",
+    "to_light": "Cambiar a modo claro"
   },
   "hero": {
     "kicker": "Mateo Dumas",
@@ -18,7 +23,11 @@
     "cta_cv": "Descargar CV",
     "badge": "Junior Full Stack Dev",
     "years": "Años programando",
-    "student": "Estudiante Sistemas"
+    "student": "Estudiante Sistemas",
+    "headline": "Todo empieza con un toque",
+    "push": "Empujar la primera",
+    "count": "{{count}} fichas, {{count}} proyectos.",
+    "chain": "Cadena de {{count}} fichas de dominó. Cada una es un proyecto y todas están en la lista de proyectos."
   },
   "about": {
     "kicker": "Sobre mí",
@@ -108,7 +117,9 @@
       "message": "Mensaje",
       "submit": "Enviar mensaje",
       "error": "Revisa los campos obligatorios antes de enviar.",
-      "success": "¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto."
+      "success": "¡Mensaje enviado con éxito! Me pondré en contacto contigo pronto.",
+      "sending": "Enviando…",
+      "failed": "No se pudo enviar el mensaje. Intenta de nuevo o escríbeme por correo."
     }
   },
   "projects_section": {
@@ -123,7 +134,10 @@
       "data": "Data Analytics",
       "cpp": "C++"
     },
-    "view_detail": "Ver detalle completo →"
+    "view_detail": "Ver detalle completo →",
+    "legend": "En cada ficha, los puntos de la izquierda indican el área y los de la derecha, cuántas tecnologías usa.",
+    "filter_label": "Filtrar proyectos por área",
+    "showing": "{{count}} proyectos"
   },
   "project_detail": {
     "back": "← Volver a proyectos",
@@ -131,7 +145,17 @@
     "not_found_desc": "El ID \"{{id}}\" no coincide con ningún proyecto.",
     "back_home": "Volver al inicio",
     "demo": "Ver Demo",
-    "repo": "Repositorio"
+    "repo": "Repositorio",
+    "about": "Sobre el proyecto",
+    "features": "Características principales",
+    "technologies": "Tecnologías",
+    "role": "Rol",
+    "area": "Área",
+    "next": "Siguiente ficha",
+    "color": "Ver en color",
+    "mono": "Ver en blanco y negro",
+    "video_fallback": "Descargar el video",
+    "back_label": "Volver a proyectos"
   },
   "projects": {
     "stayflow": {
@@ -442,5 +466,9 @@
   },
   "footer": {
     "text": "© {{year}} Mateo Dumas. Todos los derechos reservados."
+  },
+  "featured": {
+    "title": "Seis para empezar",
+    "body": "Desliza y cada ficha cae para mostrar la siguiente."
   }
 }

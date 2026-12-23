@@ -1,98 +1,141 @@
-html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%; /* Prevent iOS text inflation */
-  overflow-x: hidden; /* Prevent horizontal scroll */
+@font-face {
+  font-family: 'Archivo';
+  src: url('./assets/fonts/archivo-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
 }
 
 :root {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: dark;
-  color: #e5e7eb;
-  background-color: #020617;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  --color-body-bg: #020617;
-  --color-surface-soft: rgba(15, 23, 42, 0.85);
-  --color-surface-strong: #020617;
-  --color-border-subtle: rgba(148, 163, 184, 0.25);
-  --color-border-soft: rgba(148, 163, 184, 0.45);
-
-  --color-text: #e5e7eb;
-  --color-text-soft: #d1d5db;
-  --color-text-muted: #9ca3af;
-  --color-heading: #f9fafb;
-
-  --color-primary: #f9fafb;
-  --color-secondary: #e5e7eb;
-  --color-tertiary: #9ca3af;
-
-  --color-accent: #f9fafb;
-  --color-accent-soft: #e5e7eb;
-
-  --color-error: #f97373;
-  --color-success: #4ade80;
-
-  --shadow-glow: 0 0 24px rgba(15, 23, 42, 0.9);
-}
-
-[data-theme='light'] {
+  --ink: #000;
+  --paper: #fff;
+  --soft: #4a4a4a;
+  --rule: #000;
+  --gutter: clamp(20px, 4vw, 56px);
+  --radius: 14px;
+  --header: 72px;
+  --settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --fall: cubic-bezier(0.5, 0, 0.9, 0.4);
   color-scheme: light;
-  
-  --color-body-bg: #f8fafc; /* Slate 50 */
-  --color-surface-soft: rgba(255, 255, 255, 0.9);
-  --color-surface-strong: #ffffff;
-  --color-border-subtle: rgba(15, 23, 42, 0.08);
-  --color-border-soft: rgba(15, 23, 42, 0.15);
-  
-  --color-text: #1e293b; /* Slate 800 */
-  --color-text-soft: #334155; /* Slate 700 */
-  --color-text-muted: #64748b; /* Slate 500 */
-  --color-heading: #0f172a; /* Slate 900 */
-  
-  --color-primary: #0f172a; /* Black/Slate 900 */
-  --color-secondary: #334155; /* Slate 700 */
-  --color-tertiary: #475569; /* Slate 600 */
-  
-  --color-accent: #0f172a;
-  --color-accent-soft: #334155;
-  
-  --shadow-glow: 0 0 20px rgba(0, 0, 0, 0.1);
 }
 
-a {
-  font-weight: 500;
-  color: var(--color-primary);
-  text-decoration: inherit;
-  transition: all 0.2s ease;
+[data-theme='dark'] {
+  --ink: #fff;
+  --paper: #000;
+  --soft: #b8b8b8;
+  --rule: #fff;
+  color-scheme: dark;
 }
-a:hover {
-  color: var(--color-secondary);
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  position: relative;
+  background: var(--paper);
+  scrollbar-color: var(--ink) var(--paper);
+  scroll-padding-top: var(--header);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background-color: var(--color-body-bg);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+  caret-color: currentColor;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
 button {
-  font-size: 1rem;
-  font-family: inherit;
-}
-button:focus,
-button:focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 2px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
 }
 
-input,
-textarea {
-  font-family: inherit;
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* The theme opens as a circle from its own button. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: theme-open 0.7s var(--settle);
+}
+
+@keyframes theme-open {
+  from {
+    clip-path: circle(0 at var(--tx) var(--ty));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx) var(--ty));
+  }
 }

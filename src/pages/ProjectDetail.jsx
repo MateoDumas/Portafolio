@@ -1,234 +1,156 @@
-import React, { useEffect } from 'react'
-import { useParams, Link, useNavigate } from 'react-router-dom'
+import { useLayoutEffect, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { projects } from '../data/projects'
+import { motion } from 'framer-motion'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
+import Domino from '../components/Domino'
 import PageTransition from '../components/PageTransition'
-import { motion } from 'framer-motion'
+import Stand from '../components/Stand'
+import { areaPips, asset, projects, stillFor } from '../data/projects'
+import { easeOut } from '../lib/motion'
+
+const pips = (project) => ({ a: areaPips[project.type], b: Math.min(7, project.tags.length) })
 
 function ProjectDetail() {
   const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
-  const project = projects.find((p) => p.id === id)
+  const [colour, setColour] = useState(false)
+  const index = projects.findIndex((p) => p.id === id)
+  const project = projects[index]
+  const toSection = (section) => navigate('/', { state: { section } })
 
-  useEffect(() => {
-    window.scrollTo(0, 0)
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' })
   }, [id])
 
   if (!project) {
-    console.error('Project not found for id:', id)
     return (
-      <PageTransition className="container" style={{ padding: '4rem 0', textAlign: 'center' }}>
-        <h2>{t('project_detail.not_found')}</h2>
-        <p>{t('project_detail.not_found_desc', { id })}</p>
-        <Link to="/" className="button primary" style={{ marginTop: '1rem' }}>
-          {t('project_detail.back_home')}
-        </Link>
+      <PageTransition>
+        <Header onNavigate={toSection} />
+        <main className="wrap detail missing">
+          <h1>{t('project_detail.not_found')}</h1>
+          <p>{t('project_detail.not_found_desc', { id })}</p>
+          <Link to="/" className="button">
+            {t('project_detail.back_home')}
+          </Link>
+        </main>
       </PageTransition>
     )
   }
 
-  const getFullUrl = (url) => {
-    if (!url || typeof url !== 'string') return null;
-    
-    // Handle Google Drive links to use the embeddable preview
-    if (url.includes('drive.google.com')) {
-      return url.replace('/view?usp=drive_link', '/preview').replace('/view', '/preview');
-    }
-
-    if (url.startsWith('http')) {
-      if (url.includes('youtube.com') || url.includes('youtu.be')) {
-        const videoId = url.split('v=')[1] || url.split('/').pop();
-        return `https://www.youtube.com/embed/${videoId}`;
-      }
-      return url;
-    }
-    
-    // Explicitly handle the /Portafolio base path for production
-    const isProduction = window.location.hostname !== 'localhost';
-    const basePath = isProduction ? '/Portafolio' : '';
-    const cleanUrl = url.startsWith('/') ? url : `/${url}`;
-    
-    return `${basePath}${cleanUrl}`;
-  };
-
-  const displayVideoUrl = project.videoUrl || project.video_url || t(`projects.${project.id}.videoUrl`, { defaultValue: '' });
-  const videoSrc = getFullUrl(displayVideoUrl);
-  const isYouTube = displayVideoUrl && (
-    displayVideoUrl.includes('youtube.com') || 
-    displayVideoUrl.includes('youtu.be') || 
-    displayVideoUrl.includes('drive.google.com')
-  );
-
-  // Fetch translations for dynamic content
-  const projectTitle = t(`projects.${project.id}.title`)
-  const projectDescription = t(`projects.${project.id}.description`)
-  const projectFullDescription = t(`projects.${project.id}.fullDescription`)
-  const projectRole = t(`projects.${project.id}.role`)
-  const projectFeatures = t(`projects.${project.id}.features`, { returnObjects: true }) || []
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  }
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5, ease: 'easeOut' }
-    }
-  }
+  const text = (key, options) => t(`projects.${project.id}.${key}`, options)
+  const title = text('title')
+  const features = text('features', { returnObjects: true })
+  const next = projects[(index + 1) % projects.length]
+  const video = project.videoUrl && asset(project.videoUrl)
+  const hasMedia = video || project.imageUrl
 
   return (
     <PageTransition>
-      <Header activeSection="projects" onNavigate={() => navigate('/')} />
-      
-      <main className="project-detail">
-        <motion.div 
-          className="container"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          <motion.div variants={itemVariants}>
-            <Link to="/" className="back-link" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', marginBottom: '2rem', color: 'var(--color-text-soft)', textDecoration: 'none' }}>
-              {t('project_detail.back')}
-            </Link>
-          </motion.div>
+      <Header activeSection="proyectos" onNavigate={toSection} />
+      <main className="detail">
+        <div className="wrap">
+          <Link to="/" state={{ section: 'proyectos' }} className="text-link back">
+            {t('project_detail.back_label')}
+          </Link>
 
-          <article className="project-content">
-            <header style={{ marginBottom: '3rem' }}>
-              <motion.h1 variants={itemVariants} className="project-title-large" style={{ marginBottom: '1.5rem' }}>
-                {projectTitle}
-              </motion.h1>
-
-              <div className="project-header-grid">
-                <motion.div variants={itemVariants} style={{ flex: '1', minWidth: 0 }}>
-                  <p className="project-description-lead" style={{ marginTop: 0 }}>
-                    {projectDescription}
-                  </p>
-
-                  <div className="project-actions">
-                    {project.demoUrl && (
-                      <a href={project.demoUrl} target="_blank" rel="noreferrer" className="button primary small">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                          <polyline points="15 3 21 3 21 9"></polyline>
-                          <line x1="10" y1="14" x2="21" y2="3"></line>
-                        </svg>
-                        {t('project_detail.demo')}
-                      </a>
-                    )}
-                    
-                    {project.repoUrl && (
-                      <a href={project.repoUrl} target="_blank" rel="noreferrer" className="button ghost small">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-                        </svg>
-                        {t('project_detail.repo')}
-                      </a>
-                    )}
-                  </div>
-                </motion.div>
-
-                <motion.div variants={itemVariants} className="project-meta-container">
-                  <div className="project-meta-item">
-                    <span className="meta-icon">👤</span>
-                    <span className="meta-label">{projectRole}</span>
-                  </div>
-                  <div className="project-meta-item">
-                    <span className="meta-icon">🏷️</span>
-                    <span className="meta-label">
-                      {t(`projects_section.filters.${project.type}`)}
-                    </span>
-                  </div>
-                </motion.div>
+          <div className="detail-head">
+            <div>
+              <Stand as="h1" text={title} />
+              <p className="lead">{text('description')}</p>
+              <div className="actions">
+                {project.demoUrl && (
+                  <a href={project.demoUrl} target="_blank" rel="noreferrer" className="button">
+                    {t('project_detail.demo')}
+                  </a>
+                )}
+                <a href={project.repoUrl} target="_blank" rel="noreferrer" className={project.demoUrl ? 'button line' : 'button'}>
+                  {t('project_detail.repo')}
+                </a>
               </div>
-            </header>
-
-            {displayVideoUrl && (
-              <motion.div variants={itemVariants} id="project-video" className="project-video-container" style={{ marginBottom: '4rem', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
-                {isYouTube ? (
-                  <div style={{ position: 'relative', paddingBottom: '56.25%', height: 0 }}>
-                    <iframe
-                      src={videoSrc}
-                      title={projectTitle}
-                      style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', border: 0 }}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                    />
-                  </div>
-                ) : (
-                  <video 
-                    key={videoSrc}
-                    controls 
-                    playsInline 
-                    preload="auto" 
-                    style={{ width: '100%', display: 'block', backgroundColor: '#000', minHeight: '300px' }}
-                  >
-                    <source src={videoSrc} type="video/mp4" />
-                    <p style={{ padding: '2rem', textAlign: 'center', color: 'white' }}>
-                      Si no puedes ver el video, puedes <a href={videoSrc} target="_blank" rel="noreferrer" style={{ color: '#4ade80', textDecoration: 'underline' }}>descargarlo aquí</a>.
-                    </p>
-                  </video>
-                )}
-              </motion.div>
-            )}
-
-            {project.imageUrl && (
-              <motion.div variants={itemVariants} className="project-image-container">
-                <img
-                  src={`${import.meta.env.BASE_URL}${project.imageUrl.slice(1)}`}
-                  alt={t(`projects.${project.id}.imageAlt`)}
-                />
-              </motion.div>
-            )}
-
-            <div className="project-body">
-              <motion.div variants={itemVariants} className="project-info">
-                <h2>Sobre el proyecto</h2>
-                <p>
-                  {projectFullDescription || projectDescription}
-                </p>
-
-                {projectFeatures && projectFeatures.length > 0 && (
-                  <div className="project-features">
-                    <h3>Características principales</h3>
-                    <ul>
-                      {projectFeatures.map((feature, index) => (
-                        <li key={index}>{feature}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </motion.div>
-
-              <motion.div variants={itemVariants} className="project-sidebar">
-                <div className="card tech-stack-card">
-                  <h3 className="card-title">Tecnologías</h3>
-                  <div className="tags-container" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    {project.tags.map((tag) => (
-                      <span key={tag} className="pill">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
             </div>
-          </article>
-        </motion.div>
-      </main>
+            <motion.div
+              className="detail-tile"
+              initial={{ rotate: 88 }}
+              animate={{ rotate: 0 }}
+              transition={{ type: 'spring', stiffness: 80, damping: 10, delay: 0.35 }}
+            >
+              <Domino vertical {...pips(project)} />
+            </motion.div>
+          </div>
 
+          {hasMedia && (
+            <motion.figure
+              className="detail-media"
+              data-colour={colour}
+              initial={{ rotateX: 50, opacity: 0 }}
+              animate={{ rotateX: 0, opacity: 1 }}
+              transition={{ duration: 0.95, ease: easeOut, delay: 0.3 }}
+            >
+              {video ? (
+                <video key={video} controls playsInline preload="metadata" poster={stillFor(project) || undefined}>
+                  <source src={video} type="video/mp4" />
+                  <a href={video}>{t('project_detail.video_fallback')}</a>
+                </video>
+              ) : (
+                <img src={asset(project.imageUrl)} alt={text('imageAlt')} />
+              )}
+              <figcaption>
+                <button type="button" className="text-link" aria-pressed={colour} onClick={() => setColour((v) => !v)}>
+                  {colour ? t('project_detail.mono') : t('project_detail.color')}
+                </button>
+              </figcaption>
+            </motion.figure>
+          )}
+
+          <div className="detail-body">
+            <div>
+              <h2>{t('project_detail.about')}</h2>
+              <p>{text('fullDescription')}</p>
+              <h2>{t('project_detail.features')}</h2>
+              <ul className="features">
+                {features.map((feature, i) => (
+                  <motion.li
+                    key={feature}
+                    initial={{ rotateX: 80, opacity: 0 }}
+                    whileInView={{ rotateX: 0, opacity: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, ease: easeOut, delay: i * 0.06 }}
+                  >
+                    {feature}
+                  </motion.li>
+                ))}
+              </ul>
+            </div>
+            <dl className="facts">
+              <dt>{t('project_detail.role')}</dt>
+              <dd>{text('role')}</dd>
+              <dt>{t('project_detail.area')}</dt>
+              <dd>{t(`projects_section.filters.${project.type}`)}</dd>
+              <dt>{t('project_detail.technologies')}</dt>
+              <dd>
+                <ul>
+                  {project.tags.map((tag) => (
+                    <li key={tag}>{tag}</li>
+                  ))}
+                </ul>
+              </dd>
+            </dl>
+          </div>
+        </div>
+
+        <Link to={`/project/${next.id}`} className="next">
+          <span className="wrap">
+            <Domino {...pips(next)} />
+            <span>
+              <small>{t('project_detail.next')}</small>
+              {t(`projects.${next.id}.title`)}
+            </span>
+          </span>
+        </Link>
+      </main>
       <Footer />
     </PageTransition>
   )

@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/fonts/archivo-latin.woff2" crossorigin />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Portafolio de Mateo Dumas, Desarrollador Full Stack Junior." />
     <title>Mateo Dumas | Portfolio</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('mesa') || 'light'
+      } catch {
+        // Storage can be blocked; the light table is the default.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

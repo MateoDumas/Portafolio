@@ -13,7 +13,7 @@ i18n
   // init i18next
   // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
-    debug: true,
+    debug: false,
     fallbackLng: 'es',
     lng: 'es', // Explicitly set default language to avoid undefined issues during early render
     interpolation: {

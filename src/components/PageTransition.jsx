@@ -1,23 +1,29 @@
 import { motion } from 'framer-motion'
+import { easeOut } from '../lib/motion'
 
-const animations = {
-  initial: { opacity: 0, y: 20 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -20 },
-  transition: { duration: 0.5, ease: 'easeOut' }
-}
+const bars = [0, 1, 2, 3, 4, 5, 6]
+let firstPaint = true
 
-const PageTransition = ({ children, className }) => {
+// Pages change behind a row of tiles that rises and then drops.
+function PageTransition({ children, className = '' }) {
+  const start = firstPaint ? 0 : 1
   return (
-    <motion.div
-      initial={animations.initial}
-      animate={animations.animate}
-      exit={animations.exit}
-      transition={animations.transition}
-      className={className}
-    >
+    <div className={className}>
       {children}
-    </motion.div>
+      <div className="wipe" aria-hidden="true">
+        {bars.map((i) => (
+          <motion.span
+            key={i}
+            initial={{ scaleY: start }}
+            animate={{ scaleY: 0, transition: { duration: 0.55, ease: easeOut, delay: 0.05 + i * 0.045 } }}
+            exit={{ scaleY: 1, transition: { duration: 0.34, ease: [0.7, 0, 0.84, 0], delay: i * 0.035 } }}
+            onAnimationComplete={() => {
+              firstPaint = false
+            }}
+          />
+        ))}
+      </div>
+    </div>
   )
 }
 

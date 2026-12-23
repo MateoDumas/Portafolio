@@ -7,7 +7,12 @@
     "projects": "Projects",
     "contact": "Contact",
     "toggle_open": "Open navigation menu",
-    "toggle_close": "Close navigation menu"
+    "toggle_close": "Close navigation menu",
+    "main": "Main navigation",
+    "skip": "Skip to main content",
+    "language": "Switch language to Spanish",
+    "to_dark": "Switch to dark mode",
+    "to_light": "Switch to light mode"
   },
   "hero": {
     "kicker": "Mateo Dumas",
@@ -18,7 +23,11 @@
     "cta_cv": "Download CV",
     "badge": "Junior Full Stack Dev",
     "years": "Years coding",
-    "student": "Systems Student"
+    "student": "Systems Student",
+    "headline": "It all starts with one push",
+    "push": "Push the first one",
+    "count": "{{count}} tiles, {{count}} projects.",
+    "chain": "A chain of {{count}} domino tiles. Each one is a project, and all of them are in the project list."
   },
   "about": {
     "kicker": "About Me",
@@ -108,7 +117,9 @@
       "message": "Message",
       "submit": "Send message",
       "error": "Please check the required fields before sending.",
-      "success": "Message sent successfully! I'll get back to you soon."
+      "success": "Message sent successfully! I'll get back to you soon.",
+      "sending": "Sending…",
+      "failed": "The message couldn't be sent. Try again or email me."
     }
   },
   "projects_section": {
@@ -123,7 +134,10 @@
       "data": "Data Analytics",
       "cpp": "C++"
     },
-    "view_detail": "View full detail →"
+    "view_detail": "View full detail →",
+    "legend": "On each tile, the dots on the left show the area and the dots on the right show how many technologies it uses.",
+    "filter_label": "Filter projects by area",
+    "showing": "{{count}} projects"
   },
   "project_detail": {
     "back": "← Back to projects",
@@ -131,7 +145,17 @@
     "not_found_desc": "ID \"{{id}}\" does not match any project.",
     "back_home": "Back to home",
     "demo": "View Demo",
-    "repo": "Repository"
+    "repo": "Repository",
+    "about": "About the project",
+    "features": "Key features",
+    "technologies": "Technologies",
+    "role": "Role",
+    "area": "Area",
+    "next": "Next tile",
+    "color": "View in color",
+    "mono": "View in black and white",
+    "video_fallback": "Download the video",
+    "back_label": "Back to projects"
   },
   "projects": {
     "stayflow": {
@@ -442,5 +466,9 @@
   },
   "footer": {
     "text": "© {{year}} Mateo Dumas. All rights reserved."
+  },
+  "featured": {
+    "title": "Six to start with",
+    "body": "Scroll and each tile falls to show the next one."
   }
 }

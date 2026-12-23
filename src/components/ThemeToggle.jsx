@@ -1,71 +1,53 @@
-import { useState, useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
+import { useTranslation } from 'react-i18next'
+import { prefersReducedMotion } from '../lib/motion'
+
+const KEY = 'mesa'
+const apply = (theme) => {
+  document.documentElement.dataset.theme = theme
+}
 
 function ThemeToggle() {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return localStorage.getItem('theme') || 'dark'
-    }
-    return 'dark'
-  })
+  const { t } = useTranslation()
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'light') {
-      root.setAttribute('data-theme', 'light')
-    } else {
-      root.removeAttribute('data-theme')
-    }
-    localStorage.setItem('theme', theme)
+    apply(theme)
   }, [theme])
 
-  const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'))
+  const toggle = (e) => {
+    const next = theme === 'light' ? 'dark' : 'light'
+    try {
+      localStorage.setItem(KEY, next)
+    } catch {
+      // Private mode: the choice lasts for this visit only.
+    }
+    const change = () => {
+      flushSync(() => setTheme(next))
+      apply(next)
+    }
+    if (!document.startViewTransition || prefersReducedMotion()) {
+      change()
+      return
+    }
+    const r = e.currentTarget.getBoundingClientRect()
+    document.documentElement.style.setProperty('--tx', `${r.left + r.width / 2}px`)
+    document.documentElement.style.setProperty('--ty', `${r.top + r.height / 2}px`)
+    document.startViewTransition(change)
   }
 
   return (
     <button
-      onClick={toggleTheme}
-      className="theme-toggle"
-      aria-label={theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
-      title={theme === 'light' ? 'Cambiar a modo oscuro' : 'Cambiar a modo claro'}
+      type="button"
+      onClick={toggle}
+      className="icon-button theme-toggle"
+      aria-label={theme === 'light' ? t('nav.to_dark') : t('nav.to_light')}
     >
-      {theme === 'light' ? (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-        </svg>
-      ) : (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        >
-          <circle cx="12" cy="12" r="5"></circle>
-          <line x1="12" y1="1" x2="12" y2="3"></line>
-          <line x1="12" y1="21" x2="12" y2="23"></line>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-          <line x1="1" y1="12" x2="3" y2="12"></line>
-          <line x1="21" y1="12" x2="23" y2="12"></line>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-        </svg>
-      )}
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
+        <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
+      </svg>
     </button>
   )
 }
