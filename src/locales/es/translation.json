@@ -109,8 +109,8 @@
   },
   "contact": {
     "kicker": "Contacto",
-    "title": "¿Tienes un proyecto en mente?",
-    "body": "Completa el formulario y te responderé con posibles soluciones, flujos de usuario y una propuesta de interfaz adaptada a tu producto.",
+    "title": "¿Buscas un desarrollador junior?",
+    "body": "Estoy disponible para sumarme a un equipo. Escríbeme por una vacante o para coordinar una entrevista, y te responderé por correo.",
     "form": {
       "name": "Nombre",
       "email": "Correo electrónico",
