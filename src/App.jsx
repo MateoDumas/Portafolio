@@ -1,12 +1,11 @@
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
 import Home from './pages/Home.jsx'
 import ProjectDetail from './pages/ProjectDetail.jsx'
 import './App.css'
 
 function AnimatedRoutes() {
   const location = useLocation()
-  
   return (
     <AnimatePresence mode="wait">
       <Routes location={location} key={location.pathname}>
@@ -19,9 +18,11 @@ function AnimatedRoutes() {
 
 function App() {
   return (
-    <HashRouter>
-      <AnimatedRoutes />
-    </HashRouter>
+    <MotionConfig reducedMotion="user">
+      <HashRouter>
+        <AnimatedRoutes />
+      </HashRouter>
+    </MotionConfig>
   )
 }
 

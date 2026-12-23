@@ -1,82 +1,47 @@
 import { useTranslation } from 'react-i18next'
-import AnimatedSection from './AnimatedSection'
+import { motion } from 'framer-motion'
+import Stand from './Stand'
+
+const rise = {
+  down: { rotate: -78, opacity: 0 },
+  up: (i) => ({
+    rotate: 0,
+    opacity: 1,
+    transition: { type: 'spring', stiffness: 150, damping: 15, delay: i * 0.05 },
+  }),
+}
 
 function Skills() {
   const { t } = useTranslation()
-
-  const skills = [
-    {
-      category: t('skills.categories.frontend'),
-      items: [
-        'React',
-        'Next.js',
-        'TypeScript',
-        'JavaScript',
-        'Tailwind',
-        'Three.js',
-        'Zustand',
-        'HTML5/CSS3',
-      ],
-    },
-    {
-      category: t('skills.categories.backend'),
-      items: [
-        'Node.js',
-        'NestJS',
-        'GraphQL',
-        'Prisma',
-        'PostgreSQL',
-        'MongoDB',
-        'WebRTC',
-        'Socket.io',
-      ],
-    },
-    {
-      category: t('skills.categories.tools'),
-      items: ['Git/GitHub', 'Docker', 'AWS', 'Vercel', 'Postman', 'Linux'],
-    },
-    {
-      category: t('skills.categories.soft'),
-      items: [
-        t('skills.items.communication'),
-        t('skills.items.teamwork'),
-        t('skills.items.problem_solving'),
-        t('skills.items.time_management'),
-        t('skills.items.self_management'),
-      ],
-    },
-    {
-      category: t('skills.categories.languages'),
-      items: [
-        t('skills.items.spanish_native'),
-        t('skills.items.english_b2'),
-      ],
-    },
+  const item = (key) => t(`skills.items.${key}`)
+  const groups = [
+    ['frontend', ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Tailwind', 'Three.js', 'Zustand', 'HTML5/CSS3']],
+    ['backend', ['Node.js', 'NestJS', 'GraphQL', 'Prisma', 'PostgreSQL', 'MongoDB', 'WebRTC', 'Socket.io']],
+    ['tools', ['Git/GitHub', 'Docker', 'AWS', 'Vercel', 'Postman', 'Linux']],
+    ['soft', ['communication', 'teamwork', 'problem_solving', 'time_management', 'self_management'].map(item)],
+    ['languages', ['spanish_native', 'english_b2'].map(item)],
   ]
 
   return (
-    <AnimatedSection id="habilidades" className="section" aria-labelledby="habilidades-titulo">
-      <div className="container">
-        <p className="section-kicker">{t('skills.kicker')}</p>
-        <h2 id="habilidades-titulo" className="section-title">
-          {t('skills.title')}
-        </h2>
-        <div className="skills-grid" role="list">
-          {skills.map((group) => (
-            <article key={group.category} className="card skill-card" role="listitem">
-              <h3 className="card-title">{group.category}</h3>
-              <ul className="pill-list">
-                {group.items.map((item) => (
-                  <li key={item} className="pill">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+    <section id="habilidades" className="section skills" aria-labelledby="habilidades-titulo">
+      <div className="wrap">
+        <Stand id="habilidades-titulo" text={t('skills.title')} />
+        {groups.map(([key, items]) => (
+          <div key={key} className="skill-row">
+            <h3>{t(`skills.categories.${key}`)}</h3>
+            <motion.ul initial="down" whileInView="up" viewport={{ once: true, amount: 0.3 }}>
+              {items.map((name, i) => (
+                <motion.li key={name} variants={rise} custom={i}>
+                  <span className="chip" style={{ '--i': i }}>
+                    {name}
+                  </span>
+                </motion.li>
+              ))}
+            </motion.ul>
+          </div>
+        ))}
       </div>
-    </AnimatedSection>
+    </section>
   )
 }
 

@@ -1,100 +1,84 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ThemeToggle from './ThemeToggle'
 import LanguageSelector from './LanguageSelector'
+import Domino from './Domino'
+import { useCv } from '../lib/useCv'
+
+const links = [
+  ['proyectos', 'projects'],
+  ['sobre-mi', 'about'],
+  ['habilidades', 'skills'],
+  ['proceso', 'process'],
+  ['contacto', 'contact'],
+]
 
 function Header({ activeSection, onNavigate }) {
-  const [menuOpen, setMenuOpen] = useState(false)
-  const { t, i18n } = useTranslation()
-  const currentLang = i18n.language || 'es'
-  const cvUrl = `${import.meta.env.BASE_URL}${currentLang.startsWith('es') ? 'cv_es.pdf' : 'cv_en.pdf'}`
+  const [open, setOpen] = useState(false)
+  const toggleRef = useRef(null)
+  const { t } = useTranslation()
+  const cv = useCv()
 
-  const handleNavigate = (sectionId) => {
-    onNavigate(sectionId)
-    setMenuOpen(false)
-  }
+  useEffect(() => {
+    if (!open) return undefined
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open])
 
-  const handleLogoClick = (e) => {
-    e.preventDefault()
-    handleNavigate('inicio')
+  const go = (id) => {
+    document.body.style.overflow = ''
+    setOpen(false)
+    onNavigate(id)
   }
 
   return (
-    <header className="header">
-      <div className="container header-content">
-        <a href="#inicio" className="brand" onClick={handleLogoClick}>
-          <span className="brand-mark">M</span>
-          <span className="brand-text">Mateo Dumas</span>
-        </a>
-        <nav className={`nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Navegación principal">
-          <button
-            type="button"
-            className={`nav-link ${activeSection === 'inicio' ? 'nav-link-active' : ''}`}
-            aria-current={activeSection === 'inicio' ? 'page' : undefined}
-            onClick={() => handleNavigate('inicio')}
-          >
-            {t('nav.home')}
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${activeSection === 'sobre-mi' ? 'nav-link-active' : ''}`}
-            aria-current={activeSection === 'sobre-mi' ? 'page' : undefined}
-            onClick={() => handleNavigate('sobre-mi')}
-          >
-            {t('nav.about')}
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${activeSection === 'habilidades' ? 'nav-link-active' : ''}`}
-            aria-current={activeSection === 'habilidades' ? 'page' : undefined}
-            onClick={() => handleNavigate('habilidades')}
-          >
-            {t('nav.skills')}
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${activeSection === 'proceso' ? 'nav-link-active' : ''}`}
-            aria-current={activeSection === 'proceso' ? 'page' : undefined}
-            onClick={() => handleNavigate('proceso')}
-          >
-            {t('nav.process')}
-          </button>
-          <button
-            type="button"
-            className={`nav-link ${activeSection === 'proyectos' ? 'nav-link-active' : ''}`}
-            aria-current={activeSection === 'proyectos' ? 'page' : undefined}
-            onClick={() => handleNavigate('proyectos')}
-          >
-            {t('nav.projects')}
-          </button>
-          <button
-            type="button"
-            className={`nav-link nav-cta ${activeSection === 'contacto' ? 'nav-link-active' : ''}`}
-            aria-current={activeSection === 'contacto' ? 'page' : undefined}
-            onClick={() => handleNavigate('contacto')}
-          >
-            {t('nav.contact')}
-          </button>
-          <a
-            href={cvUrl}
-            className="nav-link"
-            target="_blank"
-            rel="noreferrer"
-          >
+    <header className="header" data-open={open}>
+      <div className="header-row">
+        <button type="button" className="brand" onClick={() => go('inicio')}>
+          <Domino a={1} b={2} className="brand-tile" />
+          Mateo Dumas
+        </button>
+        <nav id="menu" className="nav" aria-label={t('nav.main')}>
+          {links.map(([id, key], i) => (
+            <button
+              key={id}
+              type="button"
+              className="nav-link"
+              style={{ '--i': i }}
+              aria-current={activeSection === id ? 'true' : undefined}
+              onClick={() => go(id)}
+            >
+              {t(`nav.${key}`)}
+            </button>
+          ))}
+          <a className="nav-link" style={{ '--i': links.length }} href={cv} target="_blank" rel="noreferrer">
             CV
           </a>
         </nav>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+        <div className="header-tools">
           <LanguageSelector />
           <ThemeToggle />
           <button
-            className="nav-toggle"
-            aria-label={menuOpen ? t('nav.toggle_close') : t('nav.toggle_open')}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((open) => !open)}
+            ref={toggleRef}
+            type="button"
+            className="icon-button menu-toggle"
+            aria-label={open ? t('nav.toggle_close') : t('nav.toggle_open')}
+            aria-expanded={open}
+            aria-controls="menu"
+            onClick={() => setOpen((v) => !v)}
           >
-            <span className="nav-toggle-bar" />
-            <span className="nav-toggle-bar" />
+            <span />
+            <span />
           </button>
         </div>
       </div>

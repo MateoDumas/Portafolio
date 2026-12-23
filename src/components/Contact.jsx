@@ -1,126 +1,96 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import AnimatedSection from './AnimatedSection'
+import Stand from './Stand'
+import { useCv } from '../lib/useCv'
+
+const empty = { name: '', email: '', message: '' }
 
 function Contact() {
   const { t } = useTranslation()
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  })
-  const [status, setStatus] = useState(null) // null | 'success' | 'error'
+  const cv = useCv()
+  const [data, setData] = useState(empty)
+  const [status, setStatus] = useState(null) // null | 'loading' | 'success' | 'error' | 'failed'
 
-  const handleChange = (e) => {
+  const change = (e) => {
     const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
+    setData((prev) => ({ ...prev, [name]: value }))
+    if (status !== 'loading') setStatus(null)
   }
 
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault()
-    if (!formData.name || !formData.email || !formData.message) {
+    if (!data.name || !data.email || !data.message) {
       setStatus('error')
+      e.currentTarget.querySelector('[name]:placeholder-shown')?.focus()
       return
     }
-
     setStatus('loading')
-
     try {
       const response = await fetch('https://formspree.io/f/meelaobg', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
       })
-
-      if (response.ok) {
-        setStatus('success')
-        setFormData({ name: '', email: '', message: '' })
-        setTimeout(() => setStatus(null), 5000)
-      } else {
-        setStatus('error')
-      }
-    } catch (error) {
-      setStatus('error')
+      if (!response.ok) throw new Error(String(response.status))
+      setStatus('success')
+      setData(empty)
+    } catch {
+      setStatus('failed')
     }
   }
 
+  const field = (name, props) => (
+    <div className="field">
+      <label htmlFor={name}>{t(`contact.form.${name}`)}</label>
+      {name === 'message' ? (
+        <textarea id={name} name={name} rows="4" placeholder=" " value={data[name]} onChange={change} required {...props} />
+      ) : (
+        <input id={name} name={name} placeholder=" " value={data[name]} onChange={change} required {...props} />
+      )}
+    </div>
+  )
+
   return (
-    <AnimatedSection id="contacto" className="section" aria-labelledby="contacto-titulo">
-      <div className="container contact-grid">
+    <section id="contacto" className="section contact" aria-labelledby="contacto-titulo">
+      <div className="wrap contact-grid">
         <div>
-          <p className="section-kicker">{t('contact.kicker')}</p>
-          <h2 id="contacto-titulo" className="section-title">
-            {t('contact.title')}
-          </h2>
-          <p className="contact-desc">
-            {t('contact.body')}
+          <Stand id="contacto-titulo" text={t('contact.title')} />
+          <p>{t('contact.body')}</p>
+          <p className="contact-links">
+            <a className="text-link" href="mailto:dumasmateo2005@gmail.com">
+              dumasmateo2005@gmail.com
+            </a>
+            <a className="text-link" href="https://www.linkedin.com/in/mateo-dumas" target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+            <a className="text-link" href="https://github.com/Mateodumas" target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a className="text-link" href={cv} target="_blank" rel="noreferrer">
+              {t('hero.cta_cv')}
+            </a>
           </p>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit} noValidate>
-          <div className="form-group">
-            <label htmlFor="name" className="form-label">
-              {t('contact.form.name')}
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              className="form-input"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
+        <form onSubmit={submit} noValidate>
+          {field('name', { type: 'text', autoComplete: 'name' })}
+          {field('email', { type: 'email', autoComplete: 'email' })}
+          {field('message')}
+          <div className="send">
+            <button type="submit" className="button inverse" disabled={status === 'loading'}>
+              {status === 'loading' ? t('contact.form.sending') : t('contact.form.submit')}
+            </button>
+            <span className="send-run" data-state={status || 'idle'} aria-hidden="true">
+              {Array.from({ length: 10 }, (_, i) => (
+                <i key={i} style={{ '--i': i }} />
+              ))}
+            </span>
           </div>
-          <div className="form-group">
-            <label htmlFor="email" className="form-label">
-              {t('contact.form.email')}
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              className="form-input"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="message" className="form-label">
-              {t('contact.form.message')}
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              className="form-input"
-              rows="5"
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
-          </div>
-          <button 
-            type="submit" 
-            className={`button primary full-width ${status === 'loading' ? 'loading' : ''}`}
-            disabled={status === 'loading'}
-          >
-            {status === 'loading' ? t('contact.form.sending') || 'Enviando...' : t('contact.form.submit')}
-          </button>
-          {status === 'error' && (
-            <p className="form-message error" role="alert">
-              {t('contact.form.error')}
-            </p>
-          )}
-          {status === 'success' && (
-            <p className="form-message success" role="alert">
-              {t('contact.form.success')}
-            </p>
-          )}
+          <p className="form-message" role="status">
+            {status && status !== 'loading' && t(`contact.form.${status}`)}
+          </p>
         </form>
       </div>
-    </AnimatedSection>
+    </section>
   )
 }
 

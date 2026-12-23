@@ -1,143 +1,97 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { projects } from '../data/projects'
-import AnimatedSection from './AnimatedSection'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion'
+import Domino from './Domino'
+import Stand from './Stand'
+import { areaPips, projects, stillFor } from '../data/projects'
+import { easeFall, easeOut } from '../lib/motion'
+
+const areas = ['todos', 'fullstack', 'frontend', 'backend', 'data', 'cpp']
 
 function Projects() {
   const { t } = useTranslation()
-  const [activeFilter, setActiveFilter] = useState('todos')
+  const [area, setArea] = useState('todos')
+  const [peek, setPeek] = useState(null)
+  const x = useMotionValue(0)
+  const y = useMotionValue(0)
+  const sx = useSpring(x, { stiffness: 260, damping: 30 })
+  const sy = useSpring(y, { stiffness: 260, damping: 30 })
+  const tilt = useTransform(useVelocity(sx), [-1400, 1400], [-14, 14], { clamp: true })
 
-  const filters = [
-    { id: 'todos', label: t('projects_section.filters.all') },
-    { id: 'frontend', label: t('projects_section.filters.frontend') },
-    { id: 'backend', label: t('projects_section.filters.backend') },
-    { id: 'fullstack', label: t('projects_section.filters.fullstack') },
-    { id: 'data', label: t('projects_section.filters.data') },
-    { id: 'cpp', label: t('projects_section.filters.cpp') },
-  ]
-
-  const visibleProjects =
-    activeFilter === 'todos'
-      ? projects
-      : projects.filter((project) => project.type === activeFilter)
-
-  // Helper function to resolve asset paths for GitHub Pages
-  const getAssetPath = (path) => {
-    if (!path || typeof path !== 'string') return null
-    if (path.startsWith('http')) return path
-    // Remove leading slash to avoid double slashes with BASE_URL
-    const cleanPath = path.startsWith('/') ? path.slice(1) : path
-    return `${import.meta.env.BASE_URL}${cleanPath}`
-  }
+  const visible = area === 'todos' ? projects : projects.filter((p) => p.type === area)
+  const label = (id) => t(`projects_section.filters.${id === 'todos' ? 'all' : id}`)
+  const image = peek && stillFor(peek)
 
   return (
-    <AnimatedSection id="proyectos" className="section" aria-labelledby="proyectos-titulo">
-      <div className="container">
-        <div className="section-header">
-          <div>
-            <p className="section-kicker">{t('projects_section.kicker')}</p>
-            <h2 id="proyectos-titulo" className="section-title">
-              {t('projects_section.title')}
-            </h2>
-          </div>
-          <div className="filters" role="tablist" aria-label="Filtrar proyectos por tipo">
-            {filters.map((filter) => (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === filter.id}
-                className={`pill-button ${activeFilter === filter.id ? 'pill-button-active' : ''}`}
-                onClick={() => setActiveFilter(filter.id)}
-              >
-                {filter.label}
-              </button>
-            ))}
-          </div>
+    <section id="proyectos" className="section" aria-labelledby="proyectos-titulo">
+      <div className="wrap">
+        <div className="index-head">
+          <Stand id="proyectos-titulo" text={t('projects_section.title')} />
+          <p>{t('projects_section.legend')}</p>
         </div>
 
-        <motion.div 
-          className="projects-grid"
-          layout
+        <div className="filters" role="group" aria-label={t('projects_section.filter_label')}>
+          {areas.map((id) => (
+            <button key={id} type="button" className="filter" aria-pressed={area === id} onClick={() => setArea(id)}>
+              {id !== 'todos' && <Domino half a={areaPips[id]} />}
+              {label(id)}
+            </button>
+          ))}
+        </div>
+        <p className="visually-hidden" role="status">
+          {t('projects_section.showing', { count: visible.length })}
+        </p>
+
+        <ul
+          className="index"
+          onPointerMove={(e) => {
+            x.set(e.clientX)
+            y.set(e.clientY)
+          }}
+          onPointerLeave={() => setPeek(null)}
         >
-          {visibleProjects.map((project) => {
-            return (
-              <motion.article
-                layout
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.3 }}
-                whileHover={{ y: -10, transition: { duration: 0.2 } }}
+          <AnimatePresence mode="popLayout" initial={false}>
+            {visible.map((project, i) => (
+              <motion.li
                 key={project.id}
-                className="card project-card"
+                layout="position"
+                initial={{ rotateX: 90, opacity: 0 }}
+                animate={{
+                  rotateX: 0,
+                  opacity: 1,
+                  transition: { duration: 0.55, ease: easeOut, delay: Math.min(i, 12) * 0.035 },
+                }}
+                exit={{ rotateX: -90, opacity: 0, transition: { duration: 0.22, ease: easeFall } }}
+                transition={{ layout: { duration: 0.5, ease: easeOut } }}
               >
-                <header className="project-header">
-                  <div className={`project-logo-container logo-${project.type}`}>
-                    {project.logoUrl ? (
-                      <img 
-                        src={getAssetPath(project.logoUrl)} 
-                        alt={`Logo de ${project.title}`} 
-                        className="project-logo-image"
-                        onError={(e) => {
-                          e.target.style.display = 'none';
-                          e.target.nextSibling.style.display = 'flex';
-                        }}
-                      />
-                    ) : null}
-                    <div className="project-logo-text" aria-hidden="true" style={{ display: project.logoUrl ? 'none' : 'flex' }}>
-                      {project.title.slice(0, 2).toUpperCase()}
-                    </div>
-                  </div>
-                  <div className="project-header-content">
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'start', gap: '0.5rem' }}>
-                      <h3 className="card-title">{t(`projects.${project.id}.title`)}</h3>
-                      <span className="badge">
-                        {t(`projects_section.filters.${project.type}`)}
-                      </span>
-                    </div>
-                    <p className="project-role">{t(`projects.${project.id}.role`)}</p>
-                  </div>
-                </header>
-                <p className="project-description">{t(`projects.${project.id}.description`)}</p>
-                <ul className="pill-list">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <li key={tag} className="pill">
-                      {tag}
-                    </li>
-                  ))}
-                  {project.tags.length > 4 && <li className="pill">+{project.tags.length - 4}</li>}
-                </ul>
-                
                 <Link
+                  className="row"
                   to={`/project/${project.id}`}
-                  className="link-arrow project-link-button"
-                  aria-label={`Ver detalles de ${project.title}`}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== 'mouse') return
+                    if (!peek) {
+                      sx.jump(e.clientX)
+                      sy.jump(e.clientY)
+                    }
+                    setPeek(project)
+                  }}
                 >
-                  {t('projects_section.view_project')}
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M5 12h14"></path>
-                    <path d="M12 5l7 7-7 7"></path>
-                  </svg>
+                  <Domino a={areaPips[project.type]} b={Math.min(7, project.tags.length)} />
+                  <span className="row-title">{t(`projects.${project.id}.title`)}</span>
+                  <span className="row-text">{t(`projects.${project.id}.description`)}</span>
+                  <span className="row-area">{label(project.type)}</span>
                 </Link>
-              </motion.article>
-            )
-          })}
-        </motion.div>
+              </motion.li>
+            ))}
+          </AnimatePresence>
+        </ul>
       </div>
-    </AnimatedSection>
+
+      <motion.div className="peek" style={{ x: sx, y: sy, rotate: tilt }} data-on={Boolean(image)} aria-hidden="true">
+        {image && <img key={peek.id} src={image} alt="" />}
+      </motion.div>
+    </section>
   )
 }
 

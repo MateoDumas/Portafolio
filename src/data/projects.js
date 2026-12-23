@@ -369,3 +369,21 @@ export const projects = [
     imageUrl: null
   }
 ]
+
+// Area pips shown on every domino half.
+export const areaPips = { frontend: 1, backend: 2, fullstack: 3, data: 4, cpp: 5 }
+
+// Projects shown first, one full screen each.
+export const featuredIds = ['atlasdb', 'stayflow', 'boardwave', 'prontoclick', 'mobility-delivery', 'holoself']
+
+const clips = ['atlasdb', 'stayflow', 'boardwave', 'prontoclick', 'holoself']
+const stills = [...clips, 'cyberretro', 'bubbleverse', 'obitdata', 'pulseboard']
+
+export const asset = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`
+export const clipFor = (id) => (clips.includes(id) ? asset(`clips/${id}.mp4`) : null)
+export const stillFor = (project) =>
+  stills.includes(project.id)
+    ? asset(`clips/${project.id}.webp`)
+    : project.imageUrl
+      ? asset(project.imageUrl)
+      : null

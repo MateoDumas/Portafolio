@@ -1,45 +1,35 @@
 import { useTranslation } from 'react-i18next'
-import AnimatedSection from './AnimatedSection'
+import { motion } from 'framer-motion'
+import Domino from './Domino'
+import Stand from './Stand'
+
+const steps = ['discovery', 'structure', 'development', 'delivery']
 
 function Process() {
   const { t } = useTranslation()
-
-  const steps = [
-    {
-      title: t('process.steps.discovery.title'),
-      description: t('process.steps.discovery.description'),
-    },
-    {
-      title: t('process.steps.structure.title'),
-      description: t('process.steps.structure.description'),
-    },
-    {
-      title: t('process.steps.development.title'),
-      description: t('process.steps.development.description'),
-    },
-    {
-      title: t('process.steps.delivery.title'),
-      description: t('process.steps.delivery.description'),
-    },
-  ]
-
   return (
-    <AnimatedSection id="proceso" className="section" aria-labelledby="proceso-titulo">
-      <div className="container">
-        <p className="section-kicker">{t('process.kicker')}</p>
-        <h2 id="proceso-titulo" className="section-title">
-          {t('process.title')}
-        </h2>
-        <div className="process-grid">
-          {steps.map((step, index) => (
-            <div key={index} className="process-step">
-              <h3 className="process-step-title">{step.title}</h3>
-              <p>{step.description}</p>
-            </div>
+    <section id="proceso" className="section" aria-labelledby="proceso-titulo">
+      <div className="wrap">
+        <Stand id="proceso-titulo" text={t('process.title')} />
+        <ol className="steps">
+          {steps.map((key, i) => (
+            <li key={key}>
+              <motion.div
+                className="step-tile"
+                initial={{ y: -160, rotate: i % 2 ? 38 : -38, opacity: 0 }}
+                whileInView={{ y: 0, rotate: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ type: 'spring', stiffness: 120, damping: 13, delay: i * 0.12 }}
+              >
+                <Domino half a={i + 1} />
+              </motion.div>
+              <h3>{t(`process.steps.${key}.title`).replace(/^\d+\.\s*/, '')}</h3>
+              <p>{t(`process.steps.${key}.description`)}</p>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
-    </AnimatedSection>
+    </section>
   )
 }
 
