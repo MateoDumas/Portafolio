@@ -97,10 +97,13 @@ function Featured() {
   const position = useTransform(scrollYProgress, [0, 1], [0, last])
   const { scrollYProgress: near } = useScroll({ target: track, offset: ['start end', 'end start'] })
 
-  useMotionValueEvent(near, 'change', (n) => {
-    const index = n > 0.02 && n < 0.98 ? Math.min(last, Math.floor(position.get() + 0.3)) : -1
-    setActive(index)
-  })
+  // Both values arrive in the same frame but in no fixed order, so either one updates the clip.
+  const update = () => {
+    const n = near.get()
+    setActive(n > 0.02 && n < 0.98 ? Math.min(last, Math.floor(scrollYProgress.get() * last + 0.3)) : -1)
+  }
+  useMotionValueEvent(near, 'change', update)
+  useMotionValueEvent(scrollYProgress, 'change', update)
 
   // Keyboard users reach every slab: focusing one scrolls it to the front.
   const bring = (index) => {
