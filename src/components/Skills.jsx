@@ -36,7 +36,7 @@ function Skills() {
             <h3>{t(`skills.categories.${key}`)}</h3>
             <motion.ul initial="down" whileInView="up" viewport={{ once: true, amount: 0.3 }}>
               {items.map((name, i) => (
-                <motion.li key={name} variants={rise} custom={i}>
+                <motion.li key={i} variants={rise} custom={i}>
                   <span className="chip" style={{ '--i': i }}>
                     {name}
                   </span>

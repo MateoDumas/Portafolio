@@ -12,7 +12,8 @@
     "skip": "Saltar al contenido principal",
     "language": "Cambiar idioma a inglés",
     "to_dark": "Cambiar a modo oscuro",
-    "to_light": "Cambiar a modo claro"
+    "to_light": "Cambiar a modo claro",
+    "experience": "Experiencia"
   },
   "hero": {
     "kicker": "Mateo Dumas",
@@ -480,5 +481,16 @@
   "featured": {
     "title": "Seis para empezar",
     "body": "Desliza y cada ficha cae para mostrar la siguiente."
+  },
+  "experience": {
+    "title": "Experiencia",
+    "role": "Desarrollo web y sistemas",
+    "dates": "Diciembre 2023 – Marzo 2026",
+    "tasks": [
+      "Mantuve y actualicé páginas de productos, banners y formularios, cuidando el diseño responsive.",
+      "Reproduje y depuré errores de frontend y backend, y documenté causa y solución.",
+      "Validé datos de productos, precios, stock y pedidos entre sistemas internos.",
+      "Traduje pedidos de ventas y operaciones en mejoras concretas de los sistemas."
+    ]
   }
 }

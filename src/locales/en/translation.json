@@ -12,7 +12,8 @@
     "skip": "Skip to main content",
     "language": "Switch language to Spanish",
     "to_dark": "Switch to dark mode",
-    "to_light": "Switch to light mode"
+    "to_light": "Switch to light mode",
+    "experience": "Experience"
   },
   "hero": {
     "kicker": "Mateo Dumas",
@@ -480,5 +481,16 @@
   "featured": {
     "title": "Six to start with",
     "body": "Scroll and each tile falls to show the next one."
+  },
+  "experience": {
+    "title": "Experience",
+    "role": "Web Development and Systems",
+    "dates": "December 2023 – March 2026",
+    "tasks": [
+      "Maintained and updated product pages, banners and forms, keeping the layout responsive.",
+      "Reproduced and debugged frontend and backend errors, documenting cause and fix.",
+      "Validated product, price, stock and order data across internal systems.",
+      "Turned requests from sales and operations into concrete system improvements."
+    ]
   }
 }
