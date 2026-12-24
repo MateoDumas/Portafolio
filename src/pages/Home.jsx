@@ -6,6 +6,7 @@ import Hero from '../components/Hero.jsx'
 import Featured from '../components/Featured.jsx'
 import Projects from '../components/Projects.jsx'
 import About from '../components/About.jsx'
+import Experience from '../components/Experience.jsx'
 import Skills from '../components/Skills.jsx'
 import Process from '../components/Process.jsx'
 import Contact from '../components/Contact.jsx'
@@ -14,7 +15,7 @@ import PageTransition from '../components/PageTransition.jsx'
 import { prefersReducedMotion } from '../lib/motion'
 import { scrollMemory } from '../lib/scrollMemory'
 
-const sections = ['inicio', 'destacados', 'proyectos', 'sobre-mi', 'habilidades', 'proceso', 'contacto']
+const sections = ['inicio', 'destacados', 'proyectos', 'sobre-mi', 'experiencia', 'habilidades', 'proceso', 'contacto']
 
 function Home() {
   const { t } = useTranslation()
@@ -67,6 +68,7 @@ function Home() {
         <Featured />
         <Projects />
         <About />
+        <Experience />
         <Skills />
         <Process />
         <Contact />

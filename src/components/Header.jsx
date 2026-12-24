@@ -8,6 +8,7 @@ import { useCv } from '../lib/useCv'
 const links = [
   ['proyectos', 'projects'],
   ['sobre-mi', 'about'],
+  ['experiencia', 'experience'],
   ['habilidades', 'skills'],
   ['proceso', 'process'],
   ['contacto', 'contact'],

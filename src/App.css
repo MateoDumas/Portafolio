@@ -214,6 +214,7 @@ h2,
 
 .nav-link {
   position: relative;
+  white-space: nowrap;
   padding: 12px;
   font-weight: 600;
   text-decoration: none;
@@ -248,7 +249,7 @@ h2,
   display: none;
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1139px) {
   :root {
     --header: 64px;
   }
@@ -941,6 +942,87 @@ h2,
     margin: 0;
     border: 0;
     border-left: 3px solid var(--paper);
+  }
+}
+
+/* Experience: one wide tile, the job on one half and the work on the other */
+.experience {
+  padding-top: 0;
+  scroll-margin-top: 48px;
+}
+
+.job-hold {
+  margin-top: clamp(36px, 5vw, 64px);
+  perspective: 1400px;
+}
+
+.job {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  padding-block: clamp(28px, 4vw, 56px);
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--paper);
+  transform-origin: 50% 100%;
+}
+
+.job-head,
+.job-tasks {
+  padding-inline: clamp(22px, 4vw, 56px);
+}
+
+.job-head h3 {
+  margin-bottom: 14px;
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
+  font-weight: 850;
+  font-stretch: 108%;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+
+.job-head .lead {
+  margin-bottom: 20px;
+}
+
+.job-tasks {
+  display: grid;
+  align-content: center;
+  gap: 20px;
+  border-left: 3px solid var(--paper);
+  font-size: 1.125rem;
+  line-height: 1.45;
+}
+
+.job-tasks li {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.job-pip {
+  width: 20px;
+  height: 20px;
+  margin-top: 0.15em;
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+@media (max-width: 899px) {
+  .job {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0;
+  }
+
+  .job-head,
+  .job-tasks {
+    padding-block: 28px;
+  }
+
+  .job-tasks {
+    margin-inline: 22px;
+    padding-inline: 0;
+    border-left: 0;
+    border-top: 3px solid var(--paper);
   }
 }
 
