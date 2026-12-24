@@ -79,11 +79,6 @@ function Contact() {
             <button type="submit" className="button inverse" disabled={status === 'loading'}>
               {status === 'loading' ? t('contact.form.sending') : t('contact.form.submit')}
             </button>
-            <span className="send-run" data-state={status || 'idle'} aria-hidden="true">
-              {Array.from({ length: 10 }, (_, i) => (
-                <i key={i} style={{ '--i': i }} />
-              ))}
-            </span>
           </div>
           <p className="form-message" role="status">
             {status && status !== 'loading' && t(`contact.form.${status}`)}

@@ -4,19 +4,18 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
-import Domino from '../components/Domino'
 import PageTransition from '../components/PageTransition'
 import Stand from '../components/Stand'
-import { areaPips, asset, projects, stillFor } from '../data/projects'
+import { asset, projects, stillFor } from '../data/projects'
 import { easeOut } from '../lib/motion'
-
-const pips = (project) => ({ a: areaPips[project.type], b: Math.min(7, project.tags.length) })
+import { useTilt } from '../lib/useTilt'
 
 function ProjectDetail() {
   const { t } = useTranslation()
   const { id } = useParams()
   const navigate = useNavigate()
   const [colour, setColour] = useState(false)
+  const tilt = useTilt(4)
   const index = projects.findIndex((p) => p.id === id)
   const project = projects[index]
   const toSection = (section) => navigate('/', { state: { section } })
@@ -71,14 +70,6 @@ function ProjectDetail() {
                 </a>
               </div>
             </div>
-            <motion.div
-              className="detail-tile"
-              initial={{ rotate: 88 }}
-              animate={{ rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 80, damping: 10, delay: 0.35 }}
-            >
-              <Domino vertical {...pips(project)} />
-            </motion.div>
           </div>
 
           {hasMedia && (
@@ -89,6 +80,7 @@ function ProjectDetail() {
               animate={{ rotateX: 0, opacity: 1 }}
               transition={{ duration: 0.95, ease: easeOut, delay: 0.3 }}
             >
+              <motion.div className="detail-frame" style={{ rotateX: tilt.rotateX, rotateY: tilt.rotateY }} {...(video ? {} : tilt.bind)}>
               {video ? (
                 <video key={video} controls playsInline preload="metadata" poster={stillFor(project) || undefined}>
                   <source src={video} type="video/mp4" />
@@ -97,6 +89,7 @@ function ProjectDetail() {
               ) : (
                 <img src={asset(project.imageUrl)} alt={text('imageAlt')} />
               )}
+              </motion.div>
               <figcaption>
                 <button type="button" className="text-link" aria-pressed={colour} onClick={() => setColour((v) => !v)}>
                   {colour ? t('project_detail.mono') : t('project_detail.color')}
@@ -143,7 +136,7 @@ function ProjectDetail() {
 
         <Link to={`/project/${next.id}`} className="next">
           <span className="wrap">
-            <Domino {...pips(next)} />
+            {stillFor(next) && <img src={stillFor(next)} alt="" loading="lazy" />}
             <span>
               <small>{t('project_detail.next')}</small>
               {t(`projects.${next.id}.title`)}

@@ -2,16 +2,19 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform, useVelocity } from 'framer-motion'
-import Domino from './Domino'
 import Stand from './Stand'
-import { areaPips, projects, stillFor } from '../data/projects'
+import { projects, stillFor } from '../data/projects'
 import { easeFall, easeOut } from '../lib/motion'
+import { remember, scrollMemory } from '../lib/scrollMemory'
 
+// The list opens with the first eight; the rest is one click away.
+const FIRST = 8
 const areas = ['todos', 'fullstack', 'frontend', 'backend', 'data', 'cpp']
 
 function Projects() {
   const { t } = useTranslation()
-  const [area, setArea] = useState('todos')
+  const [area, setArea] = useState(scrollMemory.area)
+  const [open, setOpen] = useState(scrollMemory.open)
   const [peek, setPeek] = useState(null)
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -19,7 +22,17 @@ function Projects() {
   const sy = useSpring(y, { stiffness: 260, damping: 30 })
   const tilt = useTransform(useVelocity(sx), [-1400, 1400], [-14, 14], { clamp: true })
 
-  const visible = area === 'todos' ? projects : projects.filter((p) => p.type === area)
+  const matching = area === 'todos' ? projects : projects.filter((p) => p.type === area)
+  const visible = open ? matching : matching.slice(0, FIRST)
+  const count = (id) => (id === 'todos' ? projects.length : projects.filter((p) => p.type === id).length)
+  const choose = (id) => {
+    remember('area', id)
+    setArea(id)
+  }
+  const expand = () => {
+    remember('open', true)
+    setOpen(true)
+  }
   const label = (id) => t(`projects_section.filters.${id === 'todos' ? 'all' : id}`)
   const image = peek && stillFor(peek)
 
@@ -28,19 +41,17 @@ function Projects() {
       <div className="wrap">
         <div className="index-head">
           <Stand id="proyectos-titulo" text={t('projects_section.title')} />
-          <p>{t('projects_section.legend')}</p>
         </div>
 
         <div className="filters" role="group" aria-label={t('projects_section.filter_label')}>
           {areas.map((id) => (
-            <button key={id} type="button" className="filter" aria-pressed={area === id} onClick={() => setArea(id)}>
-              {id !== 'todos' && <Domino half a={areaPips[id]} />}
-              {label(id)}
+            <button key={id} type="button" className="filter" aria-pressed={area === id} onClick={() => choose(id)}>
+              {label(id)} <span>{count(id)}</span>
             </button>
           ))}
         </div>
         <p className="visually-hidden" role="status">
-          {t('projects_section.showing', { count: visible.length })}
+          {t('projects_section.showing', { count: matching.length })}
         </p>
 
         <ul
@@ -77,15 +88,22 @@ function Projects() {
                     setPeek(project)
                   }}
                 >
-                  <Domino a={areaPips[project.type]} b={Math.min(7, project.tags.length)} />
                   <span className="row-title">{t(`projects.${project.id}.title`)}</span>
-                  <span className="row-text">{t(`projects.${project.id}.description`)}</span>
+                  <span className="row-text">
+                    {t(`projects.${project.id}.description`)}
+                    <span className="row-tags">{project.tags.join(', ')}</span>
+                  </span>
                   <span className="row-area">{label(project.type)}</span>
                 </Link>
               </motion.li>
             ))}
           </AnimatePresence>
         </ul>
+        {matching.length > visible.length && (
+          <button type="button" className="button line more" onClick={expand}>
+            {t('projects_section.more', { count: matching.length })}
+          </button>
+        )}
       </div>
 
       <motion.div className="peek" style={{ x: sx, y: sy, rotate: tilt }} data-on={Boolean(image)} aria-hidden="true">

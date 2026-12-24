@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import ThemeToggle from './ThemeToggle'
 import LanguageSelector from './LanguageSelector'
-import Domino from './Domino'
+import Mark from './Mark'
 import { useCv } from '../lib/useCv'
 
 const links = [
   ['proyectos', 'projects'],
-  ['sobre-mi', 'about'],
   ['experiencia', 'experience'],
+  ['sobre-mi', 'about'],
   ['habilidades', 'skills'],
   ['proceso', 'process'],
   ['contacto', 'contact'],
@@ -46,7 +46,7 @@ function Header({ activeSection, onNavigate }) {
     <header className="header" data-open={open}>
       <div className="header-row">
         <button type="button" className="brand" onClick={() => go('inicio')}>
-          <Domino a={1} b={2} className="brand-tile" />
+          <Mark />
           Mateo Dumas
         </button>
         <nav id="menu" className="nav" aria-label={t('nav.main')}>

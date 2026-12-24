@@ -10,7 +10,8 @@
   --ink: #000;
   --paper: #fff;
   --soft: #4a4a4a;
-  --rule: #000;
+  --line: #d2d2d2;
+  --panel: #f2f2f2;
   --gutter: clamp(20px, 4vw, 56px);
   --radius: 14px;
   --header: 72px;
@@ -23,7 +24,8 @@
   --ink: #fff;
   --paper: #000;
   --soft: #b8b8b8;
-  --rule: #fff;
+  --line: #333;
+  --panel: #121212;
   color-scheme: dark;
 }
 
