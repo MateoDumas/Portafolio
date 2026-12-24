@@ -25,10 +25,9 @@
     "badge": "Junior Full Stack Dev",
     "years": "Años programando",
     "student": "Estudiante Sistemas",
-    "headline": "Todo empieza con un toque",
-    "push": "Empujar la primera",
-    "count": "{{count}} fichas, {{count}} proyectos.",
-    "chain": "Cadena de {{count}} fichas de dominó. Cada una es un proyecto y todas están en la lista de proyectos."
+    "pitch": "Construyo aplicaciones web completas con React, Next.js, NestJS y PostgreSQL: interfaz, API, base de datos, tests y despliegue con Docker.",
+    "cta_projects": "Ver proyectos",
+    "laptop": "Laptop en 3D que muestra los proyectos destacados."
   },
   "about": {
     "kicker": "Sobre mí",
@@ -71,7 +70,7 @@
   },
   "skills": {
     "kicker": "Habilidades Técnicas y Personales",
-    "title": "Un perfil equilibrado entre código de calidad y colaboración humana.",
+    "title": "Habilidades",
     "categories": {
       "frontend": "Frontend Moderno",
       "backend": "Backend & APIs",
@@ -98,7 +97,7 @@
   },
   "process": {
     "kicker": "Proceso",
-    "title": "Un flujo claro desde la idea hasta la interfaz final.",
+    "title": "Cómo trabajo",
     "steps": {
       "discovery": {
         "title": "1. Descubrimiento",
@@ -135,7 +134,7 @@
   },
   "projects_section": {
     "kicker": "Proyectos",
-    "title": "Ejemplos de interfaces y aplicaciones escalables.",
+    "title": "Todos los proyectos",
     "view_project": "Ver proyecto",
     "filters": {
       "all": "Todos",
@@ -146,9 +145,9 @@
       "cpp": "C++"
     },
     "view_detail": "Ver detalle completo →",
-    "legend": "En cada ficha, los puntos de la izquierda indican el área y los de la derecha, cuántas tecnologías usa.",
     "filter_label": "Filtrar proyectos por área",
-    "showing": "{{count}} proyectos"
+    "showing": "{{count}} proyectos",
+    "more": "Ver los {{count}} proyectos"
   },
   "project_detail": {
     "back": "← Volver a proyectos",
@@ -162,7 +161,7 @@
     "technologies": "Tecnologías",
     "role": "Rol",
     "area": "Área",
-    "next": "Siguiente ficha",
+    "next": "Siguiente proyecto",
     "color": "Ver en color",
     "mono": "Ver en blanco y negro",
     "video_fallback": "Descargar el video",
@@ -477,10 +476,6 @@
   },
   "footer": {
     "text": "© {{year}} Mateo Dumas. Todos los derechos reservados."
-  },
-  "featured": {
-    "title": "Seis para empezar",
-    "body": "Desliza y cada ficha cae para mostrar la siguiente."
   },
   "experience": {
     "title": "Experiencia",

@@ -25,10 +25,9 @@
     "badge": "Junior Full Stack Dev",
     "years": "Years coding",
     "student": "Systems Student",
-    "headline": "It all starts with one push",
-    "push": "Push the first one",
-    "count": "{{count}} tiles, {{count}} projects.",
-    "chain": "A chain of {{count}} domino tiles. Each one is a project, and all of them are in the project list."
+    "pitch": "I build complete web applications with React, Next.js, NestJS and PostgreSQL: interface, API, database, tests and Docker deployment.",
+    "cta_projects": "View projects",
+    "laptop": "3D laptop showing the featured projects."
   },
   "about": {
     "kicker": "About Me",
@@ -71,7 +70,7 @@
   },
   "skills": {
     "kicker": "Technical & Soft Skills",
-    "title": "A balanced profile between quality code and human collaboration.",
+    "title": "Skills",
     "categories": {
       "frontend": "Modern Frontend",
       "backend": "Backend & APIs",
@@ -98,7 +97,7 @@
   },
   "process": {
     "kicker": "Process",
-    "title": "A clear flow from idea to final interface.",
+    "title": "How I work",
     "steps": {
       "discovery": {
         "title": "1. Discovery",
@@ -135,7 +134,7 @@
   },
   "projects_section": {
     "kicker": "Projects",
-    "title": "Examples of scalable interfaces and applications.",
+    "title": "All projects",
     "view_project": "View project",
     "filters": {
       "all": "All",
@@ -146,9 +145,9 @@
       "cpp": "C++"
     },
     "view_detail": "View full detail →",
-    "legend": "On each tile, the dots on the left show the area and the dots on the right show how many technologies it uses.",
     "filter_label": "Filter projects by area",
-    "showing": "{{count}} projects"
+    "showing": "{{count}} projects",
+    "more": "View all {{count}} projects"
   },
   "project_detail": {
     "back": "← Back to projects",
@@ -162,7 +161,7 @@
     "technologies": "Technologies",
     "role": "Role",
     "area": "Area",
-    "next": "Next tile",
+    "next": "Next project",
     "color": "View in color",
     "mono": "View in black and white",
     "video_fallback": "Download the video",
@@ -477,10 +476,6 @@
   },
   "footer": {
     "text": "© {{year}} Mateo Dumas. All rights reserved."
-  },
-  "featured": {
-    "title": "Six to start with",
-    "body": "Scroll and each tile falls to show the next one."
   },
   "experience": {
     "title": "Experience",

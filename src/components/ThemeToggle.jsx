@@ -10,7 +10,7 @@ const apply = (theme) => {
 
 function ThemeToggle() {
   const { t } = useTranslation()
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light')
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
 
   useEffect(() => {
     apply(theme)

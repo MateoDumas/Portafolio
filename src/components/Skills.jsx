@@ -2,12 +2,14 @@ import { useTranslation } from 'react-i18next'
 import { motion } from 'framer-motion'
 import Stand from './Stand'
 
+// Keys pop up from the keyboard, left to right.
 const rise = {
-  down: { rotate: -78, opacity: 0 },
+  down: { y: 14, scale: 0.86, opacity: 0 },
   up: (i) => ({
-    rotate: 0,
+    y: 0,
+    scale: 1,
     opacity: 1,
-    transition: { type: 'spring', stiffness: 150, damping: 15, delay: i * 0.05 },
+    transition: { type: 'spring', stiffness: 320, damping: 20, delay: i * 0.035 },
   }),
 }
 
@@ -37,7 +39,7 @@ function Skills() {
             <motion.ul initial="down" whileInView="up" viewport={{ once: true, amount: 0.3 }}>
               {items.map((name, i) => (
                 <motion.li key={i} variants={rise} custom={i}>
-                  <span className="chip" style={{ '--i': i }}>
+                  <span className="chip">
                     {name}
                   </span>
                 </motion.li>

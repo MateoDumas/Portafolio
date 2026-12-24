@@ -2,8 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import Header from '../components/Header.jsx'
-import Hero from '../components/Hero.jsx'
-import Featured from '../components/Featured.jsx'
+import Studio from '../components/Studio.jsx'
 import Projects from '../components/Projects.jsx'
 import About from '../components/About.jsx'
 import Experience from '../components/Experience.jsx'
@@ -15,7 +14,7 @@ import PageTransition from '../components/PageTransition.jsx'
 import { prefersReducedMotion } from '../lib/motion'
 import { scrollMemory } from '../lib/scrollMemory'
 
-const sections = ['inicio', 'destacados', 'proyectos', 'sobre-mi', 'experiencia', 'habilidades', 'proceso', 'contacto']
+const sections = ['inicio', 'destacados', 'proyectos', 'experiencia', 'sobre-mi', 'habilidades', 'proceso', 'contacto']
 
 function Home() {
   const { t } = useTranslation()
@@ -64,11 +63,10 @@ function Home() {
       </a>
       <Header activeSection={active === 'destacados' ? 'proyectos' : active} onNavigate={navigateTo} />
       <main id="main" tabIndex={-1}>
-        <Hero onNavigate={navigateTo} />
-        <Featured />
+        <Studio onNavigate={navigateTo} />
         <Projects />
-        <About />
         <Experience />
+        <About />
         <Skills />
         <Process />
         <Contact />

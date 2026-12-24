@@ -370,10 +370,7 @@ export const projects = [
   }
 ]
 
-// Area pips shown on every domino half.
-export const areaPips = { frontend: 1, backend: 2, fullstack: 3, data: 4, cpp: 5 }
-
-// Projects shown first, one full screen each.
+// Projects shown first, on the cover's laptop.
 export const featuredIds = ['atlasdb', 'stayflow', 'boardwave', 'prontoclick', 'mobility-delivery', 'holoself']
 
 const clips = ['atlasdb', 'stayflow', 'boardwave', 'prontoclick', 'holoself']
