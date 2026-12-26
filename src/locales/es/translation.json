@@ -386,7 +386,7 @@
         "Dashboard web con filtros, hecho con Chart.js",
         "Informe ejecutivo con hallazgos y recomendaciones"
       ],
-      "imageAlt": "Gráfico de barras de la tasa de rotación por antigüedad"
+      "imageAlt": "Dashboard de HR Analytics con filtros, indicadores y abandono por departamento y salario."
     },
     "marketing-roas": {
       "title": "Marketing Analytics & ROAS",
@@ -399,7 +399,7 @@
         "Clasificación de campañas para asignar presupuesto",
         "Dashboard en Plotly Dash con filtros por fecha, canal, región y dispositivo"
       ],
-      "imageAlt": "Gráfico de barras del ROAS por canal"
+      "imageAlt": "Dashboard de marketing con inversión, ingresos, conversiones y ROAS por canal."
     },
     "mobility-delivery": {
       "title": "Mobility & Delivery Analytics",
@@ -412,7 +412,7 @@
         "Relación entre demora y calificación",
         "Dashboard operativo en Dash"
       ],
-      "imageAlt": "Mapa de calor de pedidos por zona y hora"
+      "imageAlt": "Dashboard de delivery con indicadores y mapa de calor de la demanda por zona y horario."
     },
     "real-estate": {
       "title": "Real Estate Market Analytics",
@@ -425,7 +425,7 @@
         "Análisis de correlaciones con sus limitaciones",
         "Dashboard en Streamlit con filtros por barrio, tipo, precio y superficie"
       ],
-      "imageAlt": "Diagrama de cajas del precio por metro cuadrado en cada barrio"
+      "imageAlt": "Dashboard inmobiliario con filtros, indicadores y precios por barrio de Buenos Aires."
     },
     "supply-chain": {
       "title": "Supply Chain & Inventory Analytics",
@@ -438,7 +438,7 @@
         "Comparación de proveedores y depósitos",
         "Dashboard en Streamlit y recomendaciones con su evidencia"
       ],
-      "imageAlt": "Gráfico de barras del tiempo de entrega promedio por proveedor"
+      "imageAlt": "Dashboard de inventario con filtros, indicadores, demanda mensual y valor del inventario."
     },
     "analisis-ventas": {
       "title": "Análisis de Ventas E-commerce",

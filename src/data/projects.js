@@ -292,7 +292,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/HR-ANALYTICS',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: '/projects/hr-analytics.png'
+    imageUrl: '/projects/hr-analytics.webp'
   },
   {
     id: 'marketing-roas',
@@ -303,7 +303,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/MARKETING-ANALYTICS-ROAS',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: '/projects/marketing-roas.png'
+    imageUrl: '/projects/marketing-roas.webp'
   },
   {
     id: 'mobility-delivery',
@@ -314,7 +314,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/MOBILITY-DELIVERY-ANALYTICS',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: '/projects/mobility-delivery.png'
+    imageUrl: '/projects/mobility-delivery.webp'
   },
   {
     id: 'real-estate',
@@ -325,7 +325,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/REAL-ESTATE-MARKET-ANALYTICS',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: '/projects/real-estate.png'
+    imageUrl: '/projects/real-estate.webp'
   },
   {
     id: 'supply-chain',
@@ -336,7 +336,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/SUPPLY-CHAIN-INVENTORY-ANALYTICS',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: '/projects/supply-chain.png'
+    imageUrl: '/projects/supply-chain.webp'
   },
   {
     id: 'analisis-ventas',

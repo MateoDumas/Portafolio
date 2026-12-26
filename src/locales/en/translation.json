@@ -386,7 +386,7 @@
         "Web dashboard with filters, built with Chart.js",
         "Executive report with findings and recommendations"
       ],
-      "imageAlt": "Bar chart of attrition rate by tenure"
+      "imageAlt": "HR Analytics dashboard with filters, KPIs and attrition by department and salary."
     },
     "marketing-roas": {
       "title": "Marketing Analytics & ROAS",
@@ -399,7 +399,7 @@
         "Campaign ranking to allocate budget",
         "Plotly Dash dashboard with date, channel, region and device filters"
       ],
-      "imageAlt": "Bar chart of ROAS by channel"
+      "imageAlt": "Marketing dashboard with spend, revenue, conversions and ROAS by channel."
     },
     "mobility-delivery": {
       "title": "Mobility & Delivery Analytics",
@@ -412,7 +412,7 @@
         "Relationship between delay and rating",
         "Operations dashboard in Dash"
       ],
-      "imageAlt": "Heatmap of orders by zone and hour"
+      "imageAlt": "Delivery dashboard with KPIs and a heatmap of demand by zone and hour."
     },
     "real-estate": {
       "title": "Real Estate Market Analytics",
@@ -425,7 +425,7 @@
         "Correlation analysis with its limitations",
         "Streamlit dashboard with neighborhood, type, price and area filters"
       ],
-      "imageAlt": "Box plot of price per square meter in each neighborhood"
+      "imageAlt": "Real estate dashboard with filters, KPIs and prices by Buenos Aires neighborhood."
     },
     "supply-chain": {
       "title": "Supply Chain & Inventory Analytics",
@@ -438,7 +438,7 @@
         "Comparison of suppliers and warehouses",
         "Streamlit dashboard and recommendations backed by evidence"
       ],
-      "imageAlt": "Bar chart of average lead time by supplier"
+      "imageAlt": "Inventory dashboard with filters, KPIs, monthly demand and inventory value."
     },
     "analisis-ventas": {
       "title": "E-commerce Sales Analysis",
