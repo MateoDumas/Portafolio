@@ -190,7 +190,7 @@ export const projects = [
     id: 'aivio',
     title: 'Aivio AI Backend',
     logoUrl: '/logos/aivio.svg?v=2',
-    role: 'Backend & ML Engineer',
+    role: 'Backend Developer',
     description:
       'API REST en Python con FastAPI, PostgreSQL y documentación interactiva para desarrolladores.',
     tags: ['Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'JWT', 'Docker'],
