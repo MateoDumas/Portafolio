@@ -207,7 +207,8 @@
         "Webhook System and background processing",
         "PDF Invoice Generation and Dunning management",
         "Metrics Dashboard and RBAC access control"
-      ]
+      ],
+      "imageAlt": "BillForge admin panel with recurring revenue, active subscriptions and customers."
     },
     "backplane": {
       "title": "Backplane",
@@ -220,7 +221,8 @@
         "Idempotency in payment transactions",
         "Full orchestration with Docker Compose",
         "Real-time observability dashboard"
-      ]
+      ],
+      "imageAlt": "Backplane dashboard with its four services online, a processed payment and the Chaos Monkey controls."
     },
     "sensorflux": {
       "title": "SensorFlux",
@@ -302,7 +304,8 @@
         "User and session persistence in MongoDB",
         "Documentation section with endpoint descriptions and usage examples",
         "Configuration ready for cloud deployment"
-      ]
+      ],
+      "imageAlt": "Aivio API home page with a link to its documentation."
     },
     "obitdata": {
       "title": "ObitData Dashboard",
@@ -356,7 +359,8 @@
         "Sales fact table and aggregates by month, region, channel and category",
         "RFM customer segmentation",
         "Plotly Dash dashboard with filters and 7 KPIs"
-      ]
+      ],
+      "imageAlt": "E-commerce dashboard with filters, KPIs and monthly revenue and profit."
     },
     "customer-churn": {
       "title": "Customer Churn Analytics",
@@ -368,7 +372,8 @@
         "Seven notebooks, from data quality to recommendations",
         "Segmentation into VIP, loyal, regular, at-risk and churned",
         "Interactive Plotly dashboard"
-      ]
+      ],
+      "imageAlt": "Customer churn dashboard with KPIs and charts by subscription, age, satisfaction and segment."
     },
     "hr-analytics": {
       "title": "HR Analytics",
@@ -471,7 +476,8 @@
         "Price normalization",
         "Filtering of high-performing products",
         "Joining sales and marketing to analyze channels"
-      ]
+      ],
+      "imageAlt": "SynthData notebook with the product ranking and revenue by category."
     }
   },
   "footer": {
