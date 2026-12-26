@@ -207,7 +207,8 @@
         "Sistema de Webhooks y procesamiento en segundo plano",
         "Generación de facturas PDF y gestión de Dunning",
         "Dashboard de métricas y control de acceso RBAC"
-      ]
+      ],
+      "imageAlt": "Panel de administración de BillForge con ingresos recurrentes, suscripciones activas y clientes."
     },
     "backplane": {
       "title": "Backplane",
@@ -220,7 +221,8 @@
         "Idempotencia en transacciones de pago",
         "Orquestación completa con Docker Compose",
         "Dashboard de observabilidad en tiempo real"
-      ]
+      ],
+      "imageAlt": "Panel de Backplane con los cuatro servicios en línea, un pago procesado y los controles de Chaos Monkey."
     },
     "sensorflux": {
       "title": "SensorFlux",
@@ -302,7 +304,8 @@
         "Persistencia de usuarios y sesiones en MongoDB",
         "Sección de documentación con descripción de endpoints y ejemplos de uso",
         "Configuración lista para deploy en servicios en la nube"
-      ]
+      ],
+      "imageAlt": "Página de inicio de Aivio API con acceso a la documentación."
     },
     "obitdata": {
       "title": "ObitData Dashboard",
@@ -356,7 +359,8 @@
         "Tabla de hechos de ventas y agregados por mes, región, canal y categoría",
         "Segmentación de clientes RFM",
         "Dashboard en Plotly Dash con filtros y 7 KPIs"
-      ]
+      ],
+      "imageAlt": "Dashboard de e-commerce con filtros, indicadores y evolución mensual de ingresos y ganancias."
     },
     "customer-churn": {
       "title": "Customer Churn Analytics",
@@ -368,7 +372,8 @@
         "Siete notebooks, desde la calidad de datos hasta las recomendaciones",
         "Segmentación en VIP, leales, regulares, en riesgo y perdidos",
         "Dashboard interactivo en Plotly"
-      ]
+      ],
+      "imageAlt": "Dashboard de abandono de clientes con indicadores y gráficos por suscripción, edad, satisfacción y segmento."
     },
     "hr-analytics": {
       "title": "HR Analytics",
@@ -471,7 +476,8 @@
         "Normalización de precios",
         "Filtrado de productos de alto rendimiento",
         "Unión de ventas y marketing para analizar canales"
-      ]
+      ],
+      "imageAlt": "Notebook de SynthData con el ranking de productos y los ingresos por categoría."
     }
   },
   "footer": {

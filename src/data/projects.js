@@ -52,6 +52,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/BillForge',
     demoUrl: 'https://bill-forge-hc2t.vercel.app/',
     videoUrl: null,
+    imageUrl: '/projects/billforge.webp',
     fullDescription: 'BillForge es una infraestructura de facturación headless diseñada para desarrolladores que necesitan control total sobre su lógica de suscripción. Actúa como middleware entre tu aplicación y Stripe, manejando el ciclo de vida de suscripciones, reintentos de cobro y facturación multi-tenant. Incluye un panel de administración para métricas y gestión de clientes.',
     features: [
       'Gestión de Ciclo de Vida de Suscripciones (State Machines)',
@@ -72,6 +73,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/Backplane',
     demoUrl: 'https://frontend-92qs.onrender.com/',
     videoUrl: null,
+    imageUrl: '/projects/backplane.webp',
     fullDescription: 'Demo de arquitectura de microservicios lista para producción que implementa patrones avanzados de resiliencia y Chaos Engineering. El sistema está orquestado con Docker Compose y cuenta con un API Gateway centralizado que maneja Rate Limiting y Circuit Breaker. Diseñado para demostrar cómo construir sistemas distribuidos robustos capaces de soportar fallos inyectados intencionalmente.',
     features: [
       'Circuit Breaker y Rate Limiting en API Gateway',
@@ -196,6 +198,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/Aivio',
     demoUrl: 'https://aivio-nu.vercel.app/',
     videoUrl: null,
+    imageUrl: '/projects/aivio.webp',
     fullDescription:
       'Aivio es una plataforma backend orientada a asistentes de IA que centraliza toda la lógica de negocio y la exposición de APIs. Incluye un core de servicios en Node.js y Express para gestionar autenticación, usuarios y sesiones de conversación, así como la integración con modelos de IA externos. Además, cuenta con una sección de documentación propia donde se explican los endpoints, los esquemas de datos y ejemplos de requests/responses, pensada para que otros desarrolladores puedan consumir la API sin fricción. El proyecto pone foco en buenas prácticas de arquitectura, seguridad y estructura de carpetas.',
     features: [
@@ -267,7 +270,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/E-COMMERCE-ANALYTICS-PLATFORM',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: null
+    imageUrl: '/projects/ecommerce-analytics.webp'
   },
   {
     id: 'customer-churn',
@@ -278,7 +281,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/CUSTOMER-CHURN-CUSTOMER-ANALYTICS',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: null
+    imageUrl: '/projects/customer-churn.webp'
   },
   {
     id: 'hr-analytics',
@@ -366,7 +369,7 @@ export const projects = [
     repoUrl: 'https://github.com/MateoDumas/TPI-Data-Analytics-SynthData',
     demoUrl: null,
     videoUrl: null,
-    imageUrl: null
+    imageUrl: '/projects/synthdata.webp'
   }
 ]
 
