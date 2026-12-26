@@ -295,15 +295,15 @@
     "aivio": {
       "title": "Aivio AI Backend",
       "role": "Backend & ML Engineer",
-      "description": "AI backend platform with REST APIs and documentation section for developers.",
-      "fullDescription": "Aivio is a backend platform oriented towards AI assistants that centralizes all business logic and API exposure. It includes a core of services in Node.js and Express to manage authentication, users, and conversation sessions, as well as integration with external AI models. In addition, it has its own documentation section where endpoints, data schemas, and request/response examples are explained, designed so that other developers can consume the API without friction. The project focuses on best practices in architecture, security, and folder structure.",
+      "description": "Python REST API with FastAPI, PostgreSQL and interactive documentation for developers.",
+      "fullDescription": "Aivio is a Python backend built with FastAPI that brings user accounts, recommendations, a chat and text analysis together in a single API. It stores users and recommendation history in PostgreSQL with async SQLAlchemy and Alembic migrations. The chat and the sentiment analysis are rule-based, and recommendations use demo scores, with the structure ready to plug in a PyTorch model. The interactive documentation lets you try every endpoint with request and response examples.",
       "features": [
-        "REST API organized in layers (routes, controllers, and services)",
-        "Integration with AI models via OpenAI API",
-        "JWT-based authentication and authorization",
-        "User and session persistence in MongoDB",
-        "Documentation section with endpoint descriptions and usage examples",
-        "Configuration ready for cloud deployment"
+        "REST API with separate routes for users, recommendations, chat and analysis",
+        "Sign-up and login with OAuth2, JWT and passwords hashed with bcrypt",
+        "Users and recommendation history in PostgreSQL with async SQLAlchemy and Alembic",
+        "Request rate limiting and GZip compression",
+        "Interactive documentation with examples for every endpoint",
+        "Deployment with Docker, Render and Vercel"
       ],
       "imageAlt": "Aivio API home page with a link to its documentation."
     },

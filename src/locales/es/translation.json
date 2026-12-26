@@ -295,15 +295,15 @@
     "aivio": {
       "title": "Aivio AI Backend",
       "role": "Backend & ML Engineer",
-      "description": "Plataforma backend de IA con APIs REST y sección de documentación para desarrolladores.",
-      "fullDescription": "Aivio es una plataforma backend orientada a asistentes de IA que centraliza toda la lógica de negocio y la exposición de APIs. Incluye un core de servicios en Node.js y Express para gestionar autenticación, usuarios y sesiones de conversación, así como la integración con modelos de IA externos. Además, cuenta con una sección de documentación propia donde se explican los endpoints, los esquemas de datos y ejemplos de requests/responses, pensada para que otros desarrolladores puedan consumir la API sin fricción. El proyecto pone foco en buenas prácticas de arquitectura, seguridad y estructura de carpetas.",
+      "description": "API REST en Python con FastAPI, PostgreSQL y documentación interactiva para desarrolladores.",
+      "fullDescription": "Aivio es un backend en Python con FastAPI que reúne en una sola API el registro de usuarios, las recomendaciones, un chat y el análisis de textos. Guarda los usuarios y el historial de recomendaciones en PostgreSQL con SQLAlchemy asíncrono y migraciones de Alembic. El chat y el análisis de sentimiento funcionan con reglas, y las recomendaciones usan puntajes de demostración, con la estructura lista para conectar un modelo de PyTorch. La documentación interactiva permite probar cada endpoint con ejemplos de solicitudes y respuestas.",
       "features": [
-        "API REST organizada en capas (rutas, controladores y servicios)",
-        "Integración con modelos de IA mediante OpenAI API",
-        "Autenticación y autorización basada en JWT",
-        "Persistencia de usuarios y sesiones en MongoDB",
-        "Sección de documentación con descripción de endpoints y ejemplos de uso",
-        "Configuración lista para deploy en servicios en la nube"
+        "API REST con rutas separadas para usuarios, recomendaciones, chat y análisis",
+        "Registro e inicio de sesión con OAuth2, JWT y contraseñas protegidas con bcrypt",
+        "Usuarios e historial de recomendaciones en PostgreSQL con SQLAlchemy asíncrono y Alembic",
+        "Límite de solicitudes y compresión GZip",
+        "Documentación interactiva con ejemplos de cada endpoint",
+        "Despliegue con Docker, Render y Vercel"
       ],
       "imageAlt": "Página de inicio de Aivio API con acceso a la documentación."
     },
