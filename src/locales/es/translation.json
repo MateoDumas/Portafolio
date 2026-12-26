@@ -294,7 +294,7 @@
     },
     "aivio": {
       "title": "Aivio AI Backend",
-      "role": "Backend & ML Engineer",
+      "role": "Backend Developer",
       "description": "API REST en Python con FastAPI, PostgreSQL y documentación interactiva para desarrolladores.",
       "fullDescription": "Aivio es un backend en Python con FastAPI que reúne en una sola API el registro de usuarios, las recomendaciones, un chat y el análisis de textos. Guarda los usuarios y el historial de recomendaciones en PostgreSQL con SQLAlchemy asíncrono y migraciones de Alembic. El chat y el análisis de sentimiento funcionan con reglas, y las recomendaciones usan puntajes de demostración, con la estructura lista para conectar un modelo de PyTorch. La documentación interactiva permite probar cada endpoint con ejemplos de solicitudes y respuestas.",
       "features": [
