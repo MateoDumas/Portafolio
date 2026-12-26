@@ -92,7 +92,7 @@ export const projects = [
     tags: ['Node.js', 'InfluxDB', 'MQTT', 'Docker', 'Grafana'],
     type: 'backend',
     repoUrl: 'https://github.com/MateoDumas/SensorFlux',
-    demoUrl: 'https://sensorflux-grafana.onrender.com',
+    demoUrl: null,
     videoUrl: null,
     fullDescription: 'Sistema de procesamiento de datos IoT diseñado para manejar alta concurrencia de lecturas de sensores. Utiliza el protocolo MQTT para la transmisión ligera de mensajes y almacena series temporales en InfluxDB. Incluye dashboards de Grafana preconfigurados para monitorear temperatura, humedad y métricas de dispositivos en tiempo real.',
     features: [
